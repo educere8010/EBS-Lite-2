@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수특영독 Lite EBS-Lite-2 | 에듀케레 영수학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=EB+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1a2744;--navy-light:#2d3e5f;--gold:#c8a84b;--gold-light:#e0c674;--cream:#faf7f0;--gray:#f5f5f5;--text:#222;--border:#ddd}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--text);line-height:1.7;display:flex;min-height:100vh}
+
+/* 사이드바 */
+.sidebar{width:280px;background:var(--navy);color:#fff;padding:30px 20px;position:fixed;height:100vh;overflow-y:auto;box-shadow:2px 0 10px rgba(0,0,0,0.1)}
+.sidebar-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--gold);text-align:center;margin-bottom:8px;letter-spacing:1px}
+.sidebar-subtitle{text-align:center;font-size:13px;color:#fff;margin-bottom:5px;font-weight:500}
+.sidebar-academy{text-align:center;font-size:11px;color:var(--gold-light);margin-bottom:25px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.15);font-weight:400}
+.passage-list{list-style:none}
+.passage-item{padding:13px 16px;margin-bottom:8px;background:rgba(255,255,255,0.05);border-radius:6px;cursor:pointer;transition:all 0.25s;border-left:3px solid transparent;font-size:14px}
+.passage-item:hover{background:rgba(200,168,75,0.15);border-left-color:var(--gold)}
+.passage-item.active{background:var(--gold);color:var(--navy);font-weight:700;border-left-color:#fff}
+.passage-num{font-family:'Playfair Display',serif;font-weight:700;margin-right:8px}
+
+/* 메인 영역 */
+.main{margin-left:280px;flex:1;padding:0}
+.cover{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:#fff;padding:80px 60px;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:100vh}
+.cover::before{content:'';position:absolute;top:-50%;right:-20%;width:80%;height:200%;background:radial-gradient(circle,rgba(200,168,75,0.1) 0%,transparent 60%)}
+.cover-academy{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--gold);letter-spacing:3px;margin-bottom:8px;position:relative;z-index:1}
+.cover-academy-ko{font-size:18px;color:#fff;font-weight:300;letter-spacing:6px;margin-bottom:50px;position:relative;z-index:1}
+.cover-divider{width:80px;height:2px;background:var(--gold);margin:0 auto 30px;position:relative;z-index:1}
+.cover-series{font-size:16px;color:var(--gold-light);font-weight:300;letter-spacing:8px;margin-bottom:20px;position:relative;z-index:1}
+.cover-title{font-family:'Playfair Display',serif;font-size:64px;font-weight:900;letter-spacing:2px;margin-bottom:15px;position:relative;z-index:1}
+.cover-subtitle{font-size:22px;font-weight:300;color:#e0e0e0;margin-bottom:60px;position:relative;z-index:1}
+.cover-info{font-size:14px;color:rgba(255,255,255,0.7);position:relative;z-index:1}
+.cover-info strong{color:var(--gold-light);font-weight:500}
+
+/* 지문 페이지 */
+.passage-page{padding:50px 60px;max-width:1100px;margin:0 auto;display:none}
+.passage-page.active{display:block}
+.page-header{border-bottom:3px solid var(--navy);padding-bottom:20px;margin-bottom:30px}
+.page-num{font-family:'Playfair Display',serif;font-size:14px;color:var(--gold);font-weight:700;letter-spacing:3px;margin-bottom:5px}
+.page-title{font-family:'Playfair Display',serif;font-size:32px;color:var(--navy);font-weight:900;margin-bottom:8px}
+.page-subtitle{font-size:15px;color:#666;font-weight:400}
+
+/* 탭 */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:25px;border-bottom:2px solid var(--border);padding-bottom:0}
+.tab-btn{padding:11px 18px;background:#fff;border:1px solid var(--border);border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;font-size:13px;font-weight:500;color:#666;transition:all 0.2s;font-family:'Noto Sans KR',sans-serif}
+.tab-btn:hover{background:var(--gray);color:var(--navy)}
+.tab-btn.active{background:var(--navy);color:var(--gold);border-color:var(--navy);font-weight:700}
+
+.tab-content{display:none;background:#fff;padding:35px;border-radius:0 8px 8px 8px;box-shadow:0 2px 10px rgba(0,0,0,0.05);min-height:400px}
+.tab-content.active{display:block}
+
+.section-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);font-weight:700;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid var(--gold);display:inline-block}
+
+/* 영문 박스 */
+.eng-box{background:#fafbfd;border:1px solid #d8dde6;border-left:4px solid var(--navy);padding:22px 26px;margin-bottom:20px;border-radius:4px;font-family:'EB Garamond',serif;font-size:17px;line-height:1.8;color:#1a2744}
+.full-passage{background:#fafbfd;border:1px solid #d8dde6;border-left:4px solid var(--navy);padding:25px 30px;margin-bottom:30px;border-radius:4px;font-family:'EB Garamond',serif;font-size:17px;line-height:1.9;color:#1a2744}
+.sent-num{color:var(--gold);font-weight:700;margin-right:5px}
+
+/* 문장분석 */
+.sent-block{margin-bottom:35px;padding-bottom:25px;border-bottom:1px dashed #e5e5e5}
+.sent-block:last-child{border-bottom:none}
+.literal{background:#fff8e7;border-left:3px solid var(--gold);padding:14px 18px;margin-bottom:14px;border-radius:0 4px 4px 0;font-size:14px;line-height:1.8}
+.literal-en{color:#555;font-family:'EB Garamond',serif;font-size:15px;margin-bottom:6px;font-style:italic}
+.literal-ko{color:#222;font-weight:500}
+.grammar-list{list-style:none;padding:0;margin-top:10px}
+.grammar-item{background:#f7f9fc;border:1px solid #e1e8f0;padding:12px 16px;margin-bottom:8px;border-radius:5px;font-size:13.5px;line-height:1.7}
+.gr-name{color:var(--navy);font-weight:700;display:block;margin-bottom:4px}
+.gr-ex{color:#444;display:block;margin-bottom:3px}
+.gr-point{color:#a05a00;font-weight:500;font-size:13px}
+
+/* 핵심단어 */
+.word-list{display:grid;grid-template-columns:1fr;gap:10px}
+.word-row{background:#f9faf7;border-left:3px solid #588157;padding:13px 18px;border-radius:4px;display:grid;grid-template-columns:160px 1fr 60px 1fr;gap:15px;align-items:center;font-size:14px}
+.word-en{font-family:'EB Garamond',serif;font-weight:700;color:#1a4d2e;font-size:16px}
+.word-ko{color:#222}
+.word-pos{color:#666;font-style:italic;font-size:13px;text-align:center;background:#fff;padding:3px 8px;border-radius:10px;border:1px solid #d4e4d4}
+.word-derived{color:#555;font-size:13px;font-family:'EB Garamond',serif}
+
+/* 전문해석 */
+.translation{font-size:15.5px;line-height:2;color:#222;text-align:justify;background:#fafafa;padding:25px 30px;border-radius:6px;border-left:4px solid var(--gold)}
+
+/* 주제와 요지 */
+.theme-block{margin-bottom:20px}
+.theme-label{display:inline-block;background:var(--navy);color:var(--gold);padding:4px 14px;border-radius:15px;font-size:12px;font-weight:700;margin-bottom:8px;letter-spacing:1px}
+.theme-content{font-size:15px;line-height:1.9;padding:14px 18px;background:#fafafa;border-radius:6px;border-left:3px solid var(--navy)}
+.structure-flow{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.flow-step{background:#fff;border:1px solid #e0e0e0;border-left:4px solid var(--gold);padding:12px 18px;border-radius:4px;font-size:14px}
+.flow-step strong{color:var(--navy);margin-right:8px}
+
+/* 배경지식 */
+.bg-block{background:#fffbf0;border:1px solid #f0e4c2;border-left:4px solid var(--gold);padding:20px 25px;border-radius:4px;margin-bottom:15px;font-size:14.5px;line-height:1.9}
+.bg-title{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:8px;display:block}
+
+/* 변형문제 */
+.quiz-q{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:22px 26px;margin-bottom:18px}
+.quiz-num{display:inline-block;background:var(--navy);color:var(--gold);width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;font-weight:700;margin-right:10px;font-size:14px}
+.quiz-type{display:inline-block;background:var(--gold);color:var(--navy);padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700;margin-left:5px;letter-spacing:0.5px}
+.quiz-stem{font-size:15px;font-weight:500;color:#222;margin-bottom:15px;line-height:1.8}
+.quiz-passage{background:#fafbfd;border:1px solid #d8dde6;border-left:3px solid var(--navy);padding:14px 18px;margin:10px 0 14px;border-radius:4px;font-family:'EB Garamond',serif;font-size:15px;line-height:1.8;color:#1a2744}
+.quiz-options{list-style:none;padding:0}
+.quiz-opt{background:#fafafa;border:1px solid #e0e0e0;padding:11px 16px;margin-bottom:7px;border-radius:5px;cursor:pointer;transition:all 0.2s;font-size:14px;line-height:1.6}
+.quiz-opt:hover{background:#fff5e0;border-color:var(--gold)}
+.quiz-opt.correct{background:#e6f4ea;border-color:#34a853;color:#1e7e34;font-weight:600}
+.quiz-opt.wrong{background:#fce8e6;border-color:#ea4335;color:#c5221f;font-weight:600}
+.quiz-opt.disabled{cursor:not-allowed;opacity:0.85}
+.opt-num{color:var(--gold);font-weight:700;margin-right:8px;font-family:'Playfair Display',serif}
+.quiz-fb{margin-top:10px;padding:10px 14px;border-radius:5px;font-size:13.5px;line-height:1.7;display:none}
+.quiz-fb.show{display:block}
+.quiz-fb.ok{background:#e6f4ea;color:#1e7e34;border-left:3px solid #34a853}
+.quiz-fb.no{background:#fce8e6;color:#c5221f;border-left:3px solid #ea4335}
+.reset-btn{margin-top:10px;background:#fff;border:1px solid var(--gold);color:var(--navy);padding:5px 12px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:600}
+.reset-btn:hover{background:var(--gold);color:#fff}
+
+/* 서술형 */
+.essay-q{background:#f7faff;border:1px solid #c8d8ed;border-left:4px solid var(--navy);border-radius:6px;padding:22px 26px;margin-bottom:18px}
+.essay-cond{font-size:13px;color:#555;background:#fff;padding:8px 12px;border-radius:4px;margin-bottom:12px;border:1px dashed #ccc}
+.essay-cond strong{color:var(--navy)}
+.essay-input{width:100%;min-height:100px;padding:12px 14px;border:1px solid #d0d0d0;border-radius:5px;font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:1.7;resize:vertical;background:#fff}
+.essay-input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 2px rgba(26,39,68,0.1)}
+.essay-toggle{margin-top:10px;background:var(--navy);color:var(--gold);border:none;padding:7px 16px;border-radius:4px;cursor:pointer;font-size:12.5px;font-weight:600}
+.essay-toggle:hover{background:var(--navy-light)}
+.essay-ans{display:none;margin-top:12px;background:#fffbf0;border-left:3px solid var(--gold);padding:13px 16px;border-radius:0 4px 4px 0;font-size:14px;line-height:1.8}
+.essay-ans.show{display:block}
+.essay-ans-label{display:inline-block;background:var(--gold);color:var(--navy);padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;margin-bottom:6px}
+
+/* 푸터 */
+.footer{margin-top:50px;padding:30px 60px;background:var(--navy);color:#fff;text-align:center;font-size:12px;line-height:1.8}
+.footer strong{color:var(--gold);font-family:'Playfair Display',serif;font-size:14px;letter-spacing:1px}
+
+@media(max-width:900px){
+.sidebar{position:relative;width:100%;height:auto}
+.main{margin-left:0}
+.passage-page{padding:30px 20px}
+.cover-title{font-size:42px}
+.word-row{grid-template-columns:1fr;gap:5px}
+.word-pos{text-align:left;display:inline-block}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+<div class="sidebar-title">Educere</div>
+<div class="sidebar-subtitle">에듀케레 영수학원</div>
+<div class="sidebar-academy">수특영독 Lite · EBS-Lite-2</div>
+<ul class="passage-list">
+<li class="passage-item active" onclick="showPassage(0)"><span class="passage-num">★</span>표지</li>
+<li class="passage-item" onclick="showPassage(1)"><span class="passage-num">2-1</span>Tourism &amp; Economy</li>
+<li class="passage-item" onclick="showPassage(2)"><span class="passage-num">2-2</span>Cultural Heritage</li>
+<li class="passage-item" onclick="showPassage(3)"><span class="passage-num">2-3</span>Retrieval Practice</li>
+<li class="passage-item" onclick="showPassage(4)"><span class="passage-num">2-4</span>Satisficing</li>
+<li class="passage-item" onclick="showPassage(5)"><span class="passage-num">2-5</span>Eco-Fashion</li>
+<li class="passage-item" onclick="showPassage(6)"><span class="passage-num">2-6</span>Senses &amp; Nature</li>
+</ul>
+</aside>
+
+<main class="main">
+
+<!-- 표지 -->
+<section class="passage-page active" id="page-0">
+<div class="cover">
+<div class="cover-academy">EDUCERE</div>
+<div class="cover-academy-ko">에듀케레 영수학원</div>
+<div class="cover-divider"></div>
+<div class="cover-series">EBS · LITE · SERIES</div>
+<div class="cover-title">수특영독 Lite</div>
+<div class="cover-subtitle">EBS-Lite-2 — Reading Analysis</div>
+<div class="cover-info">
+6 Passages · Sentence Analysis · Vocabulary · Translation<br>
+Theme &amp; Structure · Background · Interactive Quiz<br><br>
+<strong>경남 양산시 물금읍 · 055-363-8010</strong>
+</div>
+</div>
+</section>
+
+
+<!-- ============ 2-1 Tourism &amp; Economy ============ -->
+<section class="passage-page" id="page-1">
+<div class="page-header">
+<div class="page-num">PASSAGE 2-1</div>
+<h1 class="page-title">Tourism &amp; Economic Development</h1>
+<div class="page-subtitle">관광 산업과 경제 발전 — 누가 관광 수입을 가져가는가</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(1,1)">① 전문</button>
+<button class="tab-btn" onclick="showTab(1,2)">② 문장분석</button>
+<button class="tab-btn" onclick="showTab(1,3)">③ 핵심단어</button>
+<button class="tab-btn" onclick="showTab(1,4)">④ 전문해석</button>
+<button class="tab-btn" onclick="showTab(1,5)">⑤ 주제·요지</button>
+<button class="tab-btn" onclick="showTab(1,6)">⑥ 배경지식</button>
+<button class="tab-btn" onclick="showTab(1,7)">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="t1-1">
+<h2 class="section-title">Full Passage</h2>
+<div class="full-passage">
+<span class="sent-num">①</span> Where is all the tourist money going? <span class="sent-num">②</span> It is apparent from reviewing worldwide travel patterns that tourism remains an economic activity that primarily benefits developed countries. <span class="sent-num">③</span> Travel today from Europe to North America and vice versa accounts for approximately 79% of all travellers and 78% of all tourism receipts. <span class="sent-num">④</span> A few countries in Asia, in particular Japan, have entered the picture as major recipients and generators of tourists. <span class="sent-num">⑤</span> In most cases, tourism growth is tied to level of development. <span class="sent-num">⑥</span> Those countries that show <u>economic growth</u> are most likely to be the ones to generate and benefit from tourism. <span class="sent-num">⑦</span> Countries in Africa and South America, with few exceptions, are not yet major tourism generators or receivers. <span class="sent-num">⑧</span> For example, Africa, which has great resource wealth, especially in primary commodities such as timber, gold, and tropical agricultural products, attracts only 4% of all world travellers. <span class="sent-num">⑨</span> Given Africa&rsquo;s growing population, its tourism adds very little to the Gross National Product (GNP) of many countries.
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="t1-2">
+<h2 class="section-title">Sentence Analysis</h2>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">①</span> Where is all the tourist money going?</div>
+<div class="literal">
+<div class="literal-en">Where / is all the tourist money going?</div>
+<div class="literal-ko">어디로 / 모든 관광 수입은 가고 있는가?</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 현재진행형 의문문 (Where + be + S + V-ing)</span><span class="gr-ex">▶ Where is all the tourist money going?</span><span class="gr-point">★ 의문사 + be동사 + 주어 + 현재분사 어순. 글의 화두를 던지는 수사 의문문.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ all + 한정사 + 명사</span><span class="gr-ex">▶ all the tourist money</span><span class="gr-point">★ all 뒤에 the/소유격 등 한정사가 오는 어순. 'all of the' 형태도 가능.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">②</span> It is apparent from reviewing worldwide travel patterns that tourism remains an economic activity that primarily benefits developed countries.</div>
+<div class="literal">
+<div class="literal-en">It is apparent / from reviewing worldwide travel patterns / that tourism remains an economic activity / that primarily benefits developed countries.</div>
+<div class="literal-ko">분명하다 / 세계의 여행 패턴을 살펴보면 / 관광이 경제 활동으로 남아 있다는 것이 / 주로 선진국에 이익을 주는.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 가주어 It ~ 진주어 that절</span><span class="gr-ex">▶ It is apparent ... that tourism remains ...</span><span class="gr-point">★ It은 가주어, that 이하가 진주어. 'It is + 형용사 + that절' 구조의 대표 예.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that (주격)</span><span class="gr-ex">▶ an economic activity that primarily benefits ...</span><span class="gr-point">★ 선행사(an economic activity)를 수식하는 주격 관계대명사. 동사 benefits의 주어 역할.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 전치사 + 동명사</span><span class="gr-ex">▶ from reviewing worldwide travel patterns</span><span class="gr-point">★ 전치사 from 뒤에는 동명사 형태(reviewing) 사용. 동사원형 불가.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">③</span> Travel today from Europe to North America and vice versa accounts for approximately 79% of all travellers and 78% of all tourism receipts.</div>
+<div class="literal">
+<div class="literal-en">Travel today / from Europe to North America and vice versa / accounts for / approximately 79% of all travellers and 78% of all tourism receipts.</div>
+<div class="literal-ko">오늘날의 여행은 / 유럽에서 북미로 그리고 그 반대로의 / 차지한다 / 모든 여행자의 약 79%와 모든 관광 수입의 78%를.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 숙어 account for</span><span class="gr-ex">▶ accounts for approximately 79% ...</span><span class="gr-point">★ '(비율을) 차지하다 / 설명하다'의 두 가지 핵심 의미. 문맥상 비율 차지.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ vice versa</span><span class="gr-ex">▶ from Europe to North America and vice versa</span><span class="gr-point">★ '그 반대도 마찬가지'. 앞의 방향을 뒤집어 표현하는 라틴어 부사구.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">④</span> A few countries in Asia, in particular Japan, have entered the picture as major recipients and generators of tourists.</div>
+<div class="literal">
+<div class="literal-en">A few countries in Asia, / in particular Japan, / have entered the picture / as major recipients and generators of tourists.</div>
+<div class="literal-ko">아시아의 몇몇 국가들이 / 특히 일본은 / 그 그림 안으로 들어왔다 / 주요 관광객 수용국이자 송출국으로서.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 현재완료 (have + p.p.)</span><span class="gr-ex">▶ have entered the picture</span><span class="gr-point">★ 과거에서 현재까지 이어진 결과/완료. enter the picture는 '등장하다'의 관용 표현.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 삽입구 in particular</span><span class="gr-ex">▶ A few countries in Asia, in particular Japan, ...</span><span class="gr-point">★ 콤마로 구분된 삽입구. '특히'를 의미하며 specifically, especially와 동의.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 전치사 as (~로서)</span><span class="gr-ex">▶ as major recipients and generators of tourists</span><span class="gr-point">★ 자격/지위 표시 전치사. recipients와 generators가 등위접속사 and로 병렬 연결.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑤</span> In most cases, tourism growth is tied to level of development.</div>
+<div class="literal">
+<div class="literal-en">In most cases, / tourism growth / is tied to / level of development.</div>
+<div class="literal-ko">대부분의 경우 / 관광의 성장은 / 묶여 있다 / 발전 수준에.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 수동태 (be + p.p.)</span><span class="gr-ex">▶ tourism growth is tied to ...</span><span class="gr-point">★ 'be tied to'는 '~와 연관되다, 묶여 있다'. 능동의 'tie A to B'에서 변형.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑥</span> Those countries that show economic growth are most likely to be the ones to generate and benefit from tourism.</div>
+<div class="literal">
+<div class="literal-en">Those countries / that show economic growth / are most likely to be the ones / to generate and benefit from tourism.</div>
+<div class="literal-ko">그러한 국가들이 / 경제 성장을 보이는 / 가장 ~할 가능성이 높다 / 관광을 만들어 내고 그로부터 이익을 얻는 국가가 될.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that (주격)</span><span class="gr-ex">▶ Those countries that show economic growth</span><span class="gr-point">★ those + 명사 + that ~ 구조. 선행사 한정. 'those who/that ~' 패턴 빈출.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ be likely to + 동사원형</span><span class="gr-ex">▶ are most likely to be the ones</span><span class="gr-point">★ '~할 가능성이 있다'. most likely는 최상급으로 '가장 ~할'의 의미.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 부정사의 형용사적 용법</span><span class="gr-ex">▶ the ones to generate and benefit ...</span><span class="gr-point">★ to generate, (to) benefit가 the ones를 수식. 두 부정사가 and로 병렬 연결.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑦</span> Countries in Africa and South America, with few exceptions, are not yet major tourism generators or receivers.</div>
+<div class="literal">
+<div class="literal-en">Countries in Africa and South America, / with few exceptions, / are not yet major tourism generators or receivers.</div>
+<div class="literal-ko">아프리카와 남미의 국가들은 / 몇몇 예외를 제외하고 / 아직 주요 관광 송출국이나 수용국이 아니다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ few vs. a few</span><span class="gr-ex">▶ with few exceptions</span><span class="gr-point">★ few는 부정의 의미('거의 없는'), a few는 긍정('약간의'). 본문은 '거의 없는 예외'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ not yet (아직 ~아닌)</span><span class="gr-ex">▶ are not yet major tourism generators</span><span class="gr-point">★ 미래의 가능성을 남겨둔 부정 표현. 완료/진행 시제와도 호환.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑧</span> For example, Africa, which has great resource wealth, especially in primary commodities such as timber, gold, and tropical agricultural products, attracts only 4% of all world travellers.</div>
+<div class="literal">
+<div class="literal-en">For example, / Africa, / which has great resource wealth, / especially in primary commodities such as timber, gold, and tropical agricultural products, / attracts only 4% of all world travellers.</div>
+<div class="literal-ko">예를 들어 / 아프리카는 / 풍부한 자원의 부를 가지고 있는데 / 특히 목재, 금, 열대 농산물 같은 1차 상품에서 / 전 세계 여행자의 단 4%만을 끌어들인다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 which의 계속적 용법</span><span class="gr-ex">▶ Africa, which has great resource wealth, ...</span><span class="gr-point">★ 콤마 + which: 선행사를 부연 설명. 'and it has ~'로 풀어 쓸 수 있음. that 사용 불가.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ such as를 이용한 예시 나열</span><span class="gr-ex">▶ such as timber, gold, and tropical agricultural products</span><span class="gr-point">★ '예를 들어 ~와 같은'. 마지막 항목 앞에 and를 두는 옥스포드 콤마 형식.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 주어와 동사의 거리</span><span class="gr-ex">▶ Africa ... attracts only 4%</span><span class="gr-point">★ 주어(Africa)와 동사(attracts) 사이에 긴 관계사절 삽입. 수일치 주의.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑨</span> Given Africa&rsquo;s growing population, its tourism adds very little to the Gross National Product (GNP) of many countries.</div>
+<div class="literal">
+<div class="literal-en">Given Africa&rsquo;s growing population, / its tourism / adds very little / to the Gross National Product (GNP) of many countries.</div>
+<div class="literal-ko">아프리카의 증가하는 인구를 고려하면 / 그곳의 관광은 / 거의 더하지 못한다 / 많은 국가들의 국민총생산(GNP)에.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 분사구문 Given (~을 고려하면)</span><span class="gr-ex">▶ Given Africa&rsquo;s growing population, ...</span><span class="gr-point">★ Given + 명사구: '~을 고려하면, ~을 감안할 때'. 전치사처럼 쓰이는 분사 관용 표현.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 현재분사 형용사적 용법</span><span class="gr-ex">▶ Africa&rsquo;s growing population</span><span class="gr-point">★ growing이 명사 population을 능동/진행의 의미로 수식. '증가하는 인구'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ very little (거의 없는)</span><span class="gr-ex">▶ adds very little</span><span class="gr-point">★ 부정 부사. 'little'은 양에 대한 부정, 'few'는 수에 대한 부정.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- ③ 핵심단어 -->
+<div class="tab-content" id="t1-3">
+<h2 class="section-title">Key Vocabulary &amp; Expressions</h2>
+<div class="word-list">
+<div class="word-row"><span class="word-en">apparent</span><span class="word-ko">분명한, 명백한</span><span class="word-pos">adj.</span><span class="word-derived">apparently (adv.), appear (v.)</span></div>
+<div class="word-row"><span class="word-en">primarily</span><span class="word-ko">주로, 일차적으로</span><span class="word-pos">adv.</span><span class="word-derived">primary (adj.), prime (adj.)</span></div>
+<div class="word-row"><span class="word-en">benefit</span><span class="word-ko">이익을 주다 / 이익</span><span class="word-pos">v./n.</span><span class="word-derived">beneficial (adj.), beneficiary (n.)</span></div>
+<div class="word-row"><span class="word-en">vice versa</span><span class="word-ko">그 반대도 마찬가지</span><span class="word-pos">adv.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">account for</span><span class="word-ko">(비율을) 차지하다, 설명하다</span><span class="word-pos">phr.v.</span><span class="word-derived">accountable (adj.)</span></div>
+<div class="word-row"><span class="word-en">approximately</span><span class="word-ko">대략, 약</span><span class="word-pos">adv.</span><span class="word-derived">approximate (adj./v.)</span></div>
+<div class="word-row"><span class="word-en">recipient</span><span class="word-ko">수용자, 받는 사람</span><span class="word-pos">n.</span><span class="word-derived">receive (v.), reception (n.)</span></div>
+<div class="word-row"><span class="word-en">generator</span><span class="word-ko">발생시키는 자, 송출국</span><span class="word-pos">n.</span><span class="word-derived">generate (v.), generation (n.)</span></div>
+<div class="word-row"><span class="word-en">be tied to</span><span class="word-ko">~와 연관되다, 묶여 있다</span><span class="word-pos">phr.</span><span class="word-derived">tie (v./n.)</span></div>
+<div class="word-row"><span class="word-en">be likely to</span><span class="word-ko">~할 가능성이 있다</span><span class="word-pos">phr.</span><span class="word-derived">likelihood (n.), likeliness (n.)</span></div>
+<div class="word-row"><span class="word-en">exception</span><span class="word-ko">예외</span><span class="word-pos">n.</span><span class="word-derived">except (prep./v.), exceptional (adj.)</span></div>
+<div class="word-row"><span class="word-en">commodity</span><span class="word-ko">상품, 원자재</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">timber</span><span class="word-ko">목재</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">attract</span><span class="word-ko">끌어들이다, 유치하다</span><span class="word-pos">v.</span><span class="word-derived">attraction (n.), attractive (adj.)</span></div>
+<div class="word-row"><span class="word-en">given</span><span class="word-ko">~을 고려하면</span><span class="word-pos">prep.</span><span class="word-derived">give (v.)</span></div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="t1-4">
+<h2 class="section-title">Full Translation</h2>
+<div class="translation">
+모든 관광 수입은 어디로 가고 있는가? 세계의 여행 패턴을 살펴보면, 관광이 여전히 주로 선진국에 이익을 주는 경제 활동이라는 것이 분명히 드러난다. 오늘날 유럽에서 북미로, 또 그 반대로 이루어지는 여행은 전체 여행자의 약 79%, 그리고 전체 관광 수입의 78%를 차지한다. 아시아의 몇몇 국가들, 특히 일본은 주요 관광객 수용국이자 송출국으로 등장하였다. 대부분의 경우, 관광의 성장은 한 국가의 발전 수준과 결부되어 있다. 경제 성장을 이루는 국가들이야말로 관광을 만들어 내고 그로부터 이익을 얻는 국가가 될 가능성이 가장 높다. 아프리카와 남미의 국가들은 몇몇 예외를 제외하면 아직 주요 관광 송출국도, 수용국도 되지 못하였다. 예를 들어, 아프리카는 목재, 금, 열대 농산물과 같은 1차 상품에서 풍부한 자원을 보유하고 있음에도, 전 세계 여행자의 단 4%만을 끌어들이는 데 그친다. 게다가 빠르게 증가하는 아프리카의 인구를 고려할 때, 관광이 많은 아프리카 국가들의 국민총생산(GNP)에 보태는 몫은 매우 미미하다.
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="t1-5">
+<h2 class="section-title">Theme · Main Idea · Structure</h2>
+<div class="theme-block">
+<span class="theme-label">주제 THEME</span>
+<div class="theme-content">선진국 중심으로 편중된 세계 관광 산업의 경제적 불균형</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">요지 MAIN IDEA</span>
+<div class="theme-content">관광 산업의 성장은 한 국가의 경제 발전 수준과 밀접히 연관되어 있어, 관광 수입과 송출은 주로 선진국에 집중되며, 자원이 풍부한 아프리카와 남미는 여전히 관광에서 큰 혜택을 누리지 못한다.</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">구조 STRUCTURE</span>
+<div class="structure-flow">
+<div class="flow-step"><strong>도입</strong>관광 수입의 행방에 대한 화두를 던짐 (문장 ①②)</div>
+<div class="flow-step"><strong>근거 제시</strong>유럽-북미 간 여행이 전 세계 관광의 약 79%를 차지한다는 통계 (문장 ③)</div>
+<div class="flow-step"><strong>전개</strong>아시아 일부 국가의 부상, 관광 성장은 발전 수준과 연관됨을 설명 (문장 ④⑤⑥)</div>
+<div class="flow-step"><strong>대조</strong>자원 풍부한 아프리카·남미가 관광에서 소외된 현실 (문장 ⑦⑧)</div>
+<div class="flow-step"><strong>결론</strong>아프리카의 인구를 고려할 때 관광의 GNP 기여도는 미미함 (문장 ⑨)</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="t1-6">
+<h2 class="section-title">Background Knowledge</h2>
+<div class="bg-block">
+<span class="bg-title">▶ 관광 산업과 경제 발전 (Tourism &amp; Development)</span>
+관광은 보이지 않는 무역(invisible trade)이라 불리는 대표적 서비스 산업이다. 한 국가가 관광객을 송출(generate)하려면 시민들의 가처분 소득이 높아야 하고, 수용(receive)하려면 인프라·치안·교통이 발달해야 한다. 이 두 조건은 모두 경제 발전 수준과 직결되기에, 관광 흐름은 자연스럽게 선진국 사이에서 가장 활발하게 이루어진다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 1차 상품(Primary Commodities)의 함정</span>
+목재, 금, 열대 농산물 등 1차 상품은 부가가치가 낮고 국제 가격 변동에 취약하다. 아프리카가 이러한 자원을 풍부히 보유하고도 가난을 벗어나기 어려운 이유는, 자원 수출만으로는 산업 다각화와 고용 창출이 충분히 일어나지 않기 때문이다. 이를 '자원의 저주(resource curse)'라고도 부른다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 국민총생산(GNP) vs 국내총생산(GDP)</span>
+GNP는 한 국가의 국민이 국내외에서 생산한 부가가치의 합이고, GDP는 한 국가 영토 내에서 발생한 부가가치의 합이다. 본문은 아프리카 관광이 GNP에 거의 기여하지 못한다고 지적하는데, 이는 외국 자본 호텔·항공사가 수익의 대부분을 본국으로 가져가는 '관광 누출(tourism leakage)' 현상과도 관련된다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 일본의 부상</span>
+일본은 1980년대 경제 호황 이후 해외여행 송출국이자 1990년대 이후 주요 관광지로 동시에 자리 잡았다. 본문이 일본을 '주요 수용국이자 송출국'으로 언급한 것은 이러한 양방향 관광 흐름을 반영한다.
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="t1-7">
+<h2 class="section-title">Practice Quiz</h2>
+
+<!-- Q1 주제 -->
+<div class="quiz-q">
+<span class="quiz-num">1</span><span class="quiz-type">주제 추론</span>
+<div class="quiz-stem">윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q1-1',this,false)"><span class="opt-num">①</span>아프리카 자원 개발의 한계와 대안</li>
+<li class="quiz-opt" onclick="check('q1-1',this,false)"><span class="opt-num">②</span>일본 관광 산업이 아시아에 끼친 영향</li>
+<li class="quiz-opt" onclick="check('q1-1',this,true)"><span class="opt-num">③</span>경제 발전 수준에 따른 세계 관광 산업의 편중 현상</li>
+<li class="quiz-opt" onclick="check('q1-1',this,false)"><span class="opt-num">④</span>국제 여행 비용 상승의 사회·경제적 배경</li>
+<li class="quiz-opt" onclick="check('q1-1',this,false)"><span class="opt-num">⑤</span>관광 산업이 환경에 미치는 부정적 영향</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-1"></div>
+<button class="reset-btn" onclick="resetQuiz('q1-1')">↺ 초기화</button>
+</div>
+
+<!-- Q2 빈칸 -->
+<div class="quiz-q">
+<span class="quiz-num">2</span><span class="quiz-type">빈칸 추론</span>
+<div class="quiz-stem">다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</div>
+<div class="quiz-passage">Those countries that show <b>__________</b> are most likely to be the ones to generate and benefit from tourism.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q1-2',this,false)"><span class="opt-num">①</span>cultural diversity</li>
+<li class="quiz-opt" onclick="check('q1-2',this,true)"><span class="opt-num">②</span>economic growth</li>
+<li class="quiz-opt" onclick="check('q1-2',this,false)"><span class="opt-num">③</span>natural resources</li>
+<li class="quiz-opt" onclick="check('q1-2',this,false)"><span class="opt-num">④</span>population decline</li>
+<li class="quiz-opt" onclick="check('q1-2',this,false)"><span class="opt-num">⑤</span>environmental policy</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-2"></div>
+<button class="reset-btn" onclick="resetQuiz('q1-2')">↺ 초기화</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-q">
+<span class="quiz-num">3</span><span class="quiz-type">어법 오류</span>
+<div class="quiz-stem">다음 밑줄 친 부분 중 어법상 <b>틀린 것</b>은?</div>
+<div class="quiz-passage">It is apparent from <u>① reviewing</u> worldwide travel patterns that tourism remains an economic activity <u>② that</u> primarily <u>③ benefit</u> developed countries. Travel today from Europe to North America and vice versa <u>④ accounts for</u> approximately 79% of all travellers. A few countries in Asia, in particular Japan, <u>⑤ have entered</u> the picture as major recipients.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q1-3',this,false)"><span class="opt-num">①</span>reviewing</li>
+<li class="quiz-opt" onclick="check('q1-3',this,false)"><span class="opt-num">②</span>that</li>
+<li class="quiz-opt" onclick="check('q1-3',this,true)"><span class="opt-num">③</span>benefit</li>
+<li class="quiz-opt" onclick="check('q1-3',this,false)"><span class="opt-num">④</span>accounts for</li>
+<li class="quiz-opt" onclick="check('q1-3',this,false)"><span class="opt-num">⑤</span>have entered</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-3"></div>
+<button class="reset-btn" onclick="resetQuiz('q1-3')">↺ 초기화</button>
+</div>
+
+<!-- Q4 내용 불일치 -->
+<div class="quiz-q">
+<span class="quiz-num">4</span><span class="quiz-type">내용 불일치</span>
+<div class="quiz-stem">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q1-4',this,false)"><span class="opt-num">①</span>관광은 주로 선진국에 이익을 주는 경제 활동이다.</li>
+<li class="quiz-opt" onclick="check('q1-4',this,false)"><span class="opt-num">②</span>유럽-북미 간 여행은 전 세계 관광 수입의 약 78%를 차지한다.</li>
+<li class="quiz-opt" onclick="check('q1-4',this,false)"><span class="opt-num">③</span>일본은 주요 관광 수용국이자 송출국으로 등장하였다.</li>
+<li class="quiz-opt" onclick="check('q1-4',this,true)"><span class="opt-num">④</span>아프리카는 자원이 부족하여 관광 비중이 낮다.</li>
+<li class="quiz-opt" onclick="check('q1-4',this,false)"><span class="opt-num">⑤</span>아프리카 관광은 많은 국가의 GNP에 거의 기여하지 못한다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-4"></div>
+<button class="reset-btn" onclick="resetQuiz('q1-4')">↺ 초기화</button>
+</div>
+
+<!-- Q5 글의 순서 -->
+<div class="quiz-q">
+<span class="quiz-num">5</span><span class="quiz-type">글의 순서</span>
+<div class="quiz-stem">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage"><b>[주어진 글]</b> Where is all the tourist money going? It is apparent from reviewing worldwide travel patterns that tourism remains an economic activity that primarily benefits developed countries.<br><br>
+<b>(A)</b> A few countries in Asia, in particular Japan, have entered the picture as major recipients and generators of tourists. In most cases, tourism growth is tied to level of development.<br><br>
+<b>(B)</b> Travel today from Europe to North America and vice versa accounts for approximately 79% of all travellers and 78% of all tourism receipts.<br><br>
+<b>(C)</b> Countries in Africa and South America, with few exceptions, are not yet major tourism generators or receivers. For example, Africa attracts only 4% of all world travellers.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q1-5',this,false)"><span class="opt-num">①</span>(A) - (B) - (C)</li>
+<li class="quiz-opt" onclick="check('q1-5',this,false)"><span class="opt-num">②</span>(A) - (C) - (B)</li>
+<li class="quiz-opt" onclick="check('q1-5',this,true)"><span class="opt-num">③</span>(B) - (A) - (C)</li>
+<li class="quiz-opt" onclick="check('q1-5',this,false)"><span class="opt-num">④</span>(B) - (C) - (A)</li>
+<li class="quiz-opt" onclick="check('q1-5',this,false)"><span class="opt-num">⑤</span>(C) - (A) - (B)</li>
+</ul>
+<div class="quiz-fb" id="fb-q1-5"></div>
+<button class="reset-btn" onclick="resetQuiz('q1-5')">↺ 초기화</button>
+</div>
+
+<!-- 서술형 -->
+<div class="essay-q">
+<span class="quiz-num">6</span><span class="quiz-type">서술형 1 - 빈칸 요약</span>
+<div class="quiz-stem" style="margin-top:10px">윗글의 핵심 내용을 다음과 같이 요약할 때, 빈칸 (A)와 (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 본문에 등장한 단어 그대로, 각각 한 단어로 쓸 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px">Tourism mainly benefits <b>(A) __________</b> countries because tourism growth is closely <b>(B) __________</b> to a country&rsquo;s level of development, leaving regions like Africa with little gain despite their resource wealth.</div>
+<textarea class="essay-input" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans1-1')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans1-1">
+<span class="essay-ans-label">모범답안</span><br>
+<b>(A)</b> developed &nbsp;|&nbsp; <b>(B)</b> tied
+</div>
+</div>
+
+<div class="essay-q">
+<span class="quiz-num">7</span><span class="quiz-type">서술형 2 - 영작</span>
+<div class="quiz-stem" style="margin-top:10px">밑줄 친 우리말과 같은 뜻이 되도록 영어로 옮기시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 완전한 영어 문장으로, 25단어 내외. 'given', 'population', 'GNP'를 반드시 포함할 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#222">아프리카의 증가하는 인구를 고려하면, 그곳의 관광은 많은 국가들의 국민총생산(GNP)에 거의 더하지 못한다.</div>
+<textarea class="essay-input" placeholder="여기에 영작하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans1-2')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans1-2">
+<span class="essay-ans-label">모범답안</span><br>
+Given Africa&rsquo;s growing population, its tourism adds very little to the Gross National Product (GNP) of many countries.
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- ============ 2-2 Cultural Heritage ============ -->
+<section class="passage-page" id="page-2">
+<div class="page-header">
+<div class="page-num">PASSAGE 2-2</div>
+<h1 class="page-title">Cultural Heritage &amp; Energy Efficiency</h1>
+<div class="page-subtitle">문화유산과 에너지 효율 — 보존과 현대화의 균형</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(2,1)">① 전문</button>
+<button class="tab-btn" onclick="showTab(2,2)">② 문장분석</button>
+<button class="tab-btn" onclick="showTab(2,3)">③ 핵심단어</button>
+<button class="tab-btn" onclick="showTab(2,4)">④ 전문해석</button>
+<button class="tab-btn" onclick="showTab(2,5)">⑤ 주제·요지</button>
+<button class="tab-btn" onclick="showTab(2,6)">⑥ 배경지식</button>
+<button class="tab-btn" onclick="showTab(2,7)">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="t2-1">
+<h2 class="section-title">Full Passage</h2>
+<div class="full-passage">
+<span class="sent-num">①</span> Culture is reflected not only in the historic buildings and other attractions of a country, but also in the diversity of its lifestyles, customs, languages, and other traditions. <span class="sent-num">②</span> Cultural diversity and cultural heritage are important sources of creativity, and must therefore be preserved. <span class="sent-num">③</span> However, culture is ever-changing and therefore, <u>subject to the tensions between tradition and modernity</u>. <span class="sent-num">④</span> Historic buildings are an integral part of our cultural heritage. <span class="sent-num">⑤</span> However, they are energy eaters and must be changed and adapted to retain their value and usefulness to people. <span class="sent-num">⑥</span> Heritage preservation and energy efficiency need not be conflicting aims. <span class="sent-num">⑦</span> Many energy efficiency measures even support the preservation of historic substances. <span class="sent-num">⑧</span> Moisture-related structural damage and mold growth are a frequent problem in historic buildings that are subject to modern usage conditions. <span class="sent-num">⑨</span> Energy efficiency measures such as thermal insulation, improved airtightness, and heat recovery ventilation can stop moisture accumulation that causes structural damage. <span class="sent-num">⑩</span> This is a good basis for ensuring that the building will be used and maintained in the future.
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="t2-2">
+<h2 class="section-title">Sentence Analysis</h2>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">①</span> Culture is reflected not only in the historic buildings and other attractions of a country, but also in the diversity of its lifestyles, customs, languages, and other traditions.</div>
+<div class="literal">
+<div class="literal-en">Culture is reflected / not only in the historic buildings and other attractions of a country, / but also in the diversity of its lifestyles, customs, languages, and other traditions.</div>
+<div class="literal-ko">문화는 반영된다 / 한 나라의 역사적 건축물과 다른 명소들에서뿐만 아니라 / 그 나라의 생활양식, 관습, 언어, 그 밖의 전통의 다양성에서도.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 상관접속사 not only A but also B</span><span class="gr-ex">▶ not only in the historic buildings ... but also in the diversity ...</span><span class="gr-point">★ A와 B는 같은 형식이어야 함(병렬). 본문은 'in + 명사' 두 개가 병렬.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 수동태 (be reflected)</span><span class="gr-ex">▶ Culture is reflected</span><span class="gr-point">★ '문화가 반영되다'. reflect의 능동/수동 의미 구분 출제 빈출.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">②</span> Cultural diversity and cultural heritage are important sources of creativity, and must therefore be preserved.</div>
+<div class="literal">
+<div class="literal-en">Cultural diversity and cultural heritage / are important sources of creativity, / and must therefore be preserved.</div>
+<div class="literal-ko">문화 다양성과 문화유산은 / 창의성의 중요한 원천이며 / 따라서 보존되어야 한다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 조동사 + 수동태 (must be + p.p.)</span><span class="gr-ex">▶ must therefore be preserved</span><span class="gr-point">★ 'must be preserved' = 보존되어야 한다. 의무를 수동으로 표현.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 등위접속사 and의 병렬</span><span class="gr-ex">▶ are ... sources, and must ... be preserved</span><span class="gr-point">★ 두 동사구가 등위접속사로 병렬. 주어가 복수이므로 are·must 모두 복수에 호응.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">③</span> However, culture is ever-changing and therefore, subject to the tensions between tradition and modernity.</div>
+<div class="literal">
+<div class="literal-en">However, / culture is ever-changing / and therefore, / subject to the tensions between tradition and modernity.</div>
+<div class="literal-ko">하지만 / 문화는 끊임없이 변화하고 / 따라서 / 전통과 현대성 사이의 긴장에 영향을 받는다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 형용사 ever-changing (복합 형용사)</span><span class="gr-ex">▶ culture is ever-changing</span><span class="gr-point">★ 부사 ever + 현재분사 changing이 결합한 복합 형용사. '끊임없이 변화하는'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ subject to + 명사</span><span class="gr-ex">▶ subject to the tensions ...</span><span class="gr-point">★ '~의 영향을 받는, ~에 좌우되는'. is가 생략된 등위 구조.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ between A and B</span><span class="gr-ex">▶ between tradition and modernity</span><span class="gr-point">★ 두 대상 사이의 관계 표현. A, B 자리에 같은 품사·범주가 와야 함.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">④</span> Historic buildings are an integral part of our cultural heritage.</div>
+<div class="literal">
+<div class="literal-en">Historic buildings / are an integral part / of our cultural heritage.</div>
+<div class="literal-ko">역사적 건축물은 / 필수적인 부분이다 / 우리 문화유산의.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ historic vs. historical</span><span class="gr-ex">▶ Historic buildings</span><span class="gr-point">★ historic = 역사적으로 중요한, historical = 역사에 관한. 의미 구분 빈출.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 2형식 (S + be + 보어)</span><span class="gr-ex">▶ buildings are an integral part</span><span class="gr-point">★ be동사 뒤 명사 보어. '필수적인 부분이다'.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑤</span> However, they are energy eaters and must be changed and adapted to retain their value and usefulness to people.</div>
+<div class="literal">
+<div class="literal-en">However, / they are energy eaters / and must be changed and adapted / to retain their value and usefulness to people.</div>
+<div class="literal-ko">그러나 / 그것들은 에너지 소비체이며 / 변경되고 개조되어야 한다 / 사람들에게 유용한 가치를 유지하기 위해.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 조동사 + 수동태의 병렬</span><span class="gr-ex">▶ must be changed and adapted</span><span class="gr-point">★ 'must be + p.p. and p.p.' 형태. be동사를 공유하며 두 과거분사가 병렬.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ to부정사의 부사적 용법(목적)</span><span class="gr-ex">▶ to retain their value and usefulness</span><span class="gr-point">★ '~하기 위해'. in order to / so as to로 환언 가능.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑥</span> Heritage preservation and energy efficiency need not be conflicting aims.</div>
+<div class="literal">
+<div class="literal-en">Heritage preservation and energy efficiency / need not be / conflicting aims.</div>
+<div class="literal-ko">유산 보존과 에너지 효율은 / ~일 필요가 없다 / 상충하는 목표.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 조동사 need (부정형)</span><span class="gr-ex">▶ need not be conflicting aims</span><span class="gr-point">★ 'need not + 동사원형' = '~할 필요가 없다'. don&rsquo;t need to와 동의.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 현재분사의 형용사적 용법</span><span class="gr-ex">▶ conflicting aims</span><span class="gr-point">★ 현재분사 conflicting이 명사 aims를 능동적으로 수식. '상충하는'.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑦</span> Many energy efficiency measures even support the preservation of historic substances.</div>
+<div class="literal">
+<div class="literal-en">Many energy efficiency measures / even support / the preservation of historic substances.</div>
+<div class="literal-ko">많은 에너지 효율 조치들이 / 심지어 뒷받침한다 / 역사적 자재의 보존을.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 부사 even (강조)</span><span class="gr-ex">▶ even support the preservation</span><span class="gr-point">★ '심지어 ~조차'. 동사 앞에 위치하여 의외성·강조.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑧</span> Moisture-related structural damage and mold growth are a frequent problem in historic buildings that are subject to modern usage conditions.</div>
+<div class="literal">
+<div class="literal-en">Moisture-related structural damage and mold growth / are a frequent problem / in historic buildings / that are subject to modern usage conditions.</div>
+<div class="literal-ko">습기로 인한 구조적 손상과 곰팡이 성장은 / 빈번한 문제이다 / 역사적 건축물에서 / 현대적 사용 조건의 영향을 받는.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 복합 형용사 (Moisture-related)</span><span class="gr-ex">▶ Moisture-related structural damage</span><span class="gr-point">★ 명사+하이픈+분사로 만든 복합 형용사. '~과 관련된'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that</span><span class="gr-ex">▶ historic buildings that are subject to ...</span><span class="gr-point">★ 선행사 historic buildings를 수식하는 주격 관계대명사. 동사 are의 주어.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ subject to (수동적 의미)</span><span class="gr-ex">▶ are subject to modern usage conditions</span><span class="gr-point">★ '~의 영향을 받는, ~에 종속된'. 수동의 뉘앙스를 가진 형용사 표현.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑨</span> Energy efficiency measures such as thermal insulation, improved airtightness, and heat recovery ventilation can stop moisture accumulation that causes structural damage.</div>
+<div class="literal">
+<div class="literal-en">Energy efficiency measures / such as thermal insulation, improved airtightness, and heat recovery ventilation / can stop moisture accumulation / that causes structural damage.</div>
+<div class="literal-ko">에너지 효율 조치들은 / 단열, 개선된 기밀성, 열 회수 환기 등과 같은 / 습기 축적을 막을 수 있다 / 구조적 손상을 일으키는.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ such as를 이용한 예시</span><span class="gr-ex">▶ such as thermal insulation, improved airtightness, and heat recovery ventilation</span><span class="gr-point">★ '예를 들어 ~와 같은'. 세 가지 예시가 콤마와 and로 병렬.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that (주격)</span><span class="gr-ex">▶ moisture accumulation that causes ...</span><span class="gr-point">★ 선행사 moisture accumulation을 수식. 단수 선행사이므로 동사 causes에 -s.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 조동사 can + 동사원형</span><span class="gr-ex">▶ can stop moisture accumulation</span><span class="gr-point">★ '~할 수 있다'. 가능성/능력. can 뒤에는 반드시 동사원형.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑩</span> This is a good basis for ensuring that the building will be used and maintained in the future.</div>
+<div class="literal">
+<div class="literal-en">This is a good basis / for ensuring / that the building will be used and maintained in the future.</div>
+<div class="literal-ko">이것은 좋은 기반이다 / 보장하기 위한 / 그 건물이 미래에 사용되고 유지될 것임을.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 전치사 + 동명사</span><span class="gr-ex">▶ for ensuring that ...</span><span class="gr-point">★ 전치사 for 뒤 동명사 ensuring. 동사원형 ensure는 사용 불가.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ ensure + that절</span><span class="gr-ex">▶ ensuring that the building will be ...</span><span class="gr-point">★ 'ensure + that S + V': '~을 보장하다'. 명사절 that.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 미래 수동태 (will be + p.p.)</span><span class="gr-ex">▶ will be used and maintained</span><span class="gr-point">★ 미래시제와 수동태 결합. be를 공유하며 두 과거분사가 and로 병렬.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- ③ 핵심단어 -->
+<div class="tab-content" id="t2-3">
+<h2 class="section-title">Key Vocabulary &amp; Expressions</h2>
+<div class="word-list">
+<div class="word-row"><span class="word-en">reflect</span><span class="word-ko">반영하다, 비추다</span><span class="word-pos">v.</span><span class="word-derived">reflection (n.), reflective (adj.)</span></div>
+<div class="word-row"><span class="word-en">attraction</span><span class="word-ko">명소, 매력</span><span class="word-pos">n.</span><span class="word-derived">attract (v.), attractive (adj.)</span></div>
+<div class="word-row"><span class="word-en">diversity</span><span class="word-ko">다양성</span><span class="word-pos">n.</span><span class="word-derived">diverse (adj.), diversify (v.)</span></div>
+<div class="word-row"><span class="word-en">heritage</span><span class="word-ko">유산</span><span class="word-pos">n.</span><span class="word-derived">inherit (v.), inheritance (n.)</span></div>
+<div class="word-row"><span class="word-en">preserve</span><span class="word-ko">보존하다</span><span class="word-pos">v.</span><span class="word-derived">preservation (n.), preservative (n./adj.)</span></div>
+<div class="word-row"><span class="word-en">ever-changing</span><span class="word-ko">끊임없이 변화하는</span><span class="word-pos">adj.</span><span class="word-derived">change (v./n.)</span></div>
+<div class="word-row"><span class="word-en">subject to</span><span class="word-ko">~의 영향을 받는</span><span class="word-pos">phr.</span><span class="word-derived">subject (n./v.)</span></div>
+<div class="word-row"><span class="word-en">modernity</span><span class="word-ko">현대성</span><span class="word-pos">n.</span><span class="word-derived">modern (adj.), modernize (v.)</span></div>
+<div class="word-row"><span class="word-en">integral</span><span class="word-ko">필수적인, 핵심적인</span><span class="word-pos">adj.</span><span class="word-derived">integrate (v.), integration (n.)</span></div>
+<div class="word-row"><span class="word-en">retain</span><span class="word-ko">유지하다, 보유하다</span><span class="word-pos">v.</span><span class="word-derived">retention (n.), retentive (adj.)</span></div>
+<div class="word-row"><span class="word-en">conflicting</span><span class="word-ko">상충하는</span><span class="word-pos">adj.</span><span class="word-derived">conflict (n./v.)</span></div>
+<div class="word-row"><span class="word-en">measure</span><span class="word-ko">조치, 대책</span><span class="word-pos">n.</span><span class="word-derived">measurement (n.)</span></div>
+<div class="word-row"><span class="word-en">moisture</span><span class="word-ko">습기, 수분</span><span class="word-pos">n.</span><span class="word-derived">moist (adj.), moisturize (v.)</span></div>
+<div class="word-row"><span class="word-en">structural</span><span class="word-ko">구조적인</span><span class="word-pos">adj.</span><span class="word-derived">structure (n.), restructure (v.)</span></div>
+<div class="word-row"><span class="word-en">insulation</span><span class="word-ko">단열, 절연</span><span class="word-pos">n.</span><span class="word-derived">insulate (v.), insulator (n.)</span></div>
+<div class="word-row"><span class="word-en">accumulation</span><span class="word-ko">축적, 누적</span><span class="word-pos">n.</span><span class="word-derived">accumulate (v.)</span></div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="t2-4">
+<h2 class="section-title">Full Translation</h2>
+<div class="translation">
+문화는 한 나라의 역사적 건축물이나 명소에만 반영되는 것이 아니라, 그 나라의 생활양식, 관습, 언어, 그 밖의 전통의 다양성에도 반영된다. 문화 다양성과 문화유산은 창의성의 중요한 원천이므로 반드시 보존되어야 한다. 그러나 문화는 끊임없이 변화하기에 전통과 현대성 사이의 긴장에 늘 영향을 받는다. 역사적 건축물은 우리 문화유산의 필수적인 부분이지만, 동시에 에너지를 많이 소비하는 대상이기도 하므로, 사람들에게 가치와 유용성을 유지하기 위해서는 변경되고 개조되어야 한다. 유산 보존과 에너지 효율이 반드시 충돌하는 목표일 필요는 없다. 오히려 많은 에너지 효율 조치들은 역사적 자재의 보존을 뒷받침하기까지 한다. 가령 현대적 사용 조건에 노출된 역사적 건축물에서 자주 발생하는 습기로 인한 구조적 손상과 곰팡이 문제는, 단열·기밀성 강화·열 회수 환기 같은 에너지 효율 조치를 통해 습기 축적을 차단함으로써 예방할 수 있다. 이는 곧 그 건축물이 앞으로도 계속 사용되고 유지될 수 있는 든든한 토대가 된다.
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="t2-5">
+<h2 class="section-title">Theme · Main Idea · Structure</h2>
+<div class="theme-block">
+<span class="theme-label">주제 THEME</span>
+<div class="theme-content">유산 보존과 에너지 효율의 양립 가능성</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">요지 MAIN IDEA</span>
+<div class="theme-content">문화유산 보존과 에너지 효율은 상충하는 목표가 아니며, 단열·기밀성·열 회수 환기 같은 에너지 효율 조치는 오히려 습기 축적을 막아 역사적 건축물의 구조적 손상을 예방하고 지속적 사용을 가능하게 한다.</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">구조 STRUCTURE</span>
+<div class="structure-flow">
+<div class="flow-step"><strong>도입</strong>문화의 정의와 문화유산 보존의 중요성 (문장 ①②)</div>
+<div class="flow-step"><strong>대조</strong>문화는 변화하므로 전통과 현대성의 긴장에 노출됨 (문장 ③)</div>
+<div class="flow-step"><strong>문제 제기</strong>역사적 건축물은 에너지 소비가 커 개조가 필요함 (문장 ④⑤)</div>
+<div class="flow-step"><strong>주장</strong>유산 보존과 에너지 효율은 양립 가능하며 오히려 보존을 돕는다 (문장 ⑥⑦)</div>
+<div class="flow-step"><strong>근거</strong>습기 문제와 그 해결책으로서의 에너지 효율 조치 (문장 ⑧⑨)</div>
+<div class="flow-step"><strong>결론</strong>이러한 조치는 건축물의 지속적 사용과 유지의 기반 (문장 ⑩)</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="t2-6">
+<h2 class="section-title">Background Knowledge</h2>
+<div class="bg-block">
+<span class="bg-title">▶ 문화유산 보존 (Heritage Preservation)</span>
+유네스코(UNESCO)는 1972년 세계유산협약을 통해 인류 공동의 문화유산 보호 원칙을 정립했다. 보존(preservation)은 원래 모습을 그대로 유지하는 것을 강조하는 반면, 보전(conservation)은 사용 가치까지 고려한 능동적 관리를 의미한다. 본문은 후자에 가까운 입장이다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 역사적 건축물의 에너지 문제</span>
+오래된 석조·벽돌 건축물은 단열재 없이 두꺼운 벽으로만 외기를 차단하므로, 현대 기준으로 보면 난방·냉방 에너지 소비가 매우 크다. 이런 점에서 본문은 역사적 건축물을 'energy eaters(에너지 소비체)'로 표현한다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 단열·기밀성·열 회수 환기 (Thermal Insulation · Airtightness · Heat Recovery Ventilation)</span>
+<b>단열(thermal insulation)</b>은 외벽·지붕에 단열재를 더해 열의 출입을 줄이는 기술이고, <b>기밀성(airtightness)</b>은 외부 공기의 의도되지 않은 침투를 막는 성능이다. <b>열 회수 환기(HRV)</b>는 실내의 따뜻한 공기를 내보내면서 그 열을 신선한 외기에 옮겨 환기 손실을 최소화하는 시스템이다. 이 세 기술은 패시브하우스(Passivhaus) 표준의 핵심 요소이기도 하다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 습기와 곰팡이 (Moisture &amp; Mold)</span>
+역사적 건축물에 단열을 잘못 적용하면 벽체 내부에 결로가 발생해 곰팡이와 부식을 유발할 수 있다. 따라서 적절한 환기와 기밀 시공이 동반되어야 하며, 이때 에너지 효율 기술이 오히려 보존을 돕는 역설이 성립한다.
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="t2-7">
+<h2 class="section-title">Practice Quiz</h2>
+
+<!-- Q1 주제 -->
+<div class="quiz-q">
+<span class="quiz-num">1</span><span class="quiz-type">주제 추론</span>
+<div class="quiz-stem">윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q2-1',this,false)"><span class="opt-num">①</span>문화 다양성이 창의성에 기여하는 방식</li>
+<li class="quiz-opt" onclick="check('q2-1',this,false)"><span class="opt-num">②</span>역사적 건축물의 에너지 소비량 측정 방법</li>
+<li class="quiz-opt" onclick="check('q2-1',this,true)"><span class="opt-num">③</span>유산 보존과 에너지 효율의 양립 가능성</li>
+<li class="quiz-opt" onclick="check('q2-1',this,false)"><span class="opt-num">④</span>현대 건축 기술이 도시 경관에 미치는 영향</li>
+<li class="quiz-opt" onclick="check('q2-1',this,false)"><span class="opt-num">⑤</span>전통 건축 자재의 친환경적 가치</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-1"></div>
+<button class="reset-btn" onclick="resetQuiz('q2-1')">↺ 초기화</button>
+</div>
+
+<!-- Q2 빈칸 -->
+<div class="quiz-q">
+<span class="quiz-num">2</span><span class="quiz-type">빈칸 추론</span>
+<div class="quiz-stem">다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</div>
+<div class="quiz-passage">However, culture is ever-changing and therefore, <b>__________</b>.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q2-2',this,false)"><span class="opt-num">①</span>independent of any external influences</li>
+<li class="quiz-opt" onclick="check('q2-2',this,true)"><span class="opt-num">②</span>subject to the tensions between tradition and modernity</li>
+<li class="quiz-opt" onclick="check('q2-2',this,false)"><span class="opt-num">③</span>limited only to historic buildings and monuments</li>
+<li class="quiz-opt" onclick="check('q2-2',this,false)"><span class="opt-num">④</span>unable to support creative or artistic activity</li>
+<li class="quiz-opt" onclick="check('q2-2',this,false)"><span class="opt-num">⑤</span>more important than energy efficiency itself</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-2"></div>
+<button class="reset-btn" onclick="resetQuiz('q2-2')">↺ 초기화</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-q">
+<span class="quiz-num">3</span><span class="quiz-type">어법 오류</span>
+<div class="quiz-stem">다음 밑줄 친 부분 중 어법상 <b>틀린 것</b>은?</div>
+<div class="quiz-passage">Cultural diversity and cultural heritage <u>① are</u> important sources of creativity, and must therefore <u>② be preserved</u>. However, culture is ever-changing and <u>③ subject</u> to the tensions between tradition and modernity. Historic buildings <u>④ is</u> an integral part of our cultural heritage. They must be changed and adapted <u>⑤ to retain</u> their value.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q2-3',this,false)"><span class="opt-num">①</span>are</li>
+<li class="quiz-opt" onclick="check('q2-3',this,false)"><span class="opt-num">②</span>be preserved</li>
+<li class="quiz-opt" onclick="check('q2-3',this,false)"><span class="opt-num">③</span>subject</li>
+<li class="quiz-opt" onclick="check('q2-3',this,true)"><span class="opt-num">④</span>is</li>
+<li class="quiz-opt" onclick="check('q2-3',this,false)"><span class="opt-num">⑤</span>to retain</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-3"></div>
+<button class="reset-btn" onclick="resetQuiz('q2-3')">↺ 초기화</button>
+</div>
+
+<!-- Q4 내용 불일치 -->
+<div class="quiz-q">
+<span class="quiz-num">4</span><span class="quiz-type">내용 불일치</span>
+<div class="quiz-stem">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q2-4',this,false)"><span class="opt-num">①</span>문화는 건축물뿐 아니라 생활양식, 관습, 언어 등에도 반영된다.</li>
+<li class="quiz-opt" onclick="check('q2-4',this,false)"><span class="opt-num">②</span>문화 다양성과 유산은 창의성의 중요한 원천이다.</li>
+<li class="quiz-opt" onclick="check('q2-4',this,false)"><span class="opt-num">③</span>역사적 건축물은 에너지를 많이 소비하는 대상이다.</li>
+<li class="quiz-opt" onclick="check('q2-4',this,true)"><span class="opt-num">④</span>유산 보존과 에너지 효율은 본질적으로 충돌하는 목표이다.</li>
+<li class="quiz-opt" onclick="check('q2-4',this,false)"><span class="opt-num">⑤</span>단열과 환기 조치는 습기 축적을 막아 구조적 손상을 예방한다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-4"></div>
+<button class="reset-btn" onclick="resetQuiz('q2-4')">↺ 초기화</button>
+</div>
+
+<!-- Q5 글의 순서 -->
+<div class="quiz-q">
+<span class="quiz-num">5</span><span class="quiz-type">글의 순서</span>
+<div class="quiz-stem">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage"><b>[주어진 글]</b> Cultural diversity and cultural heritage are important sources of creativity, and must therefore be preserved. However, culture is ever-changing and therefore, subject to the tensions between tradition and modernity.<br><br>
+<b>(A)</b> Heritage preservation and energy efficiency need not be conflicting aims. Many energy efficiency measures even support the preservation of historic substances.<br><br>
+<b>(B)</b> Historic buildings are an integral part of our cultural heritage. However, they are energy eaters and must be changed and adapted to retain their value and usefulness to people.<br><br>
+<b>(C)</b> Energy efficiency measures such as thermal insulation, improved airtightness, and heat recovery ventilation can stop moisture accumulation that causes structural damage. This is a good basis for ensuring that the building will be used and maintained in the future.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q2-5',this,false)"><span class="opt-num">①</span>(A) - (B) - (C)</li>
+<li class="quiz-opt" onclick="check('q2-5',this,false)"><span class="opt-num">②</span>(A) - (C) - (B)</li>
+<li class="quiz-opt" onclick="check('q2-5',this,true)"><span class="opt-num">③</span>(B) - (A) - (C)</li>
+<li class="quiz-opt" onclick="check('q2-5',this,false)"><span class="opt-num">④</span>(B) - (C) - (A)</li>
+<li class="quiz-opt" onclick="check('q2-5',this,false)"><span class="opt-num">⑤</span>(C) - (A) - (B)</li>
+</ul>
+<div class="quiz-fb" id="fb-q2-5"></div>
+<button class="reset-btn" onclick="resetQuiz('q2-5')">↺ 초기화</button>
+</div>
+
+<!-- 서술형 -->
+<div class="essay-q">
+<span class="quiz-num">6</span><span class="quiz-type">서술형 1 - 빈칸 요약</span>
+<div class="quiz-stem" style="margin-top:10px">윗글의 핵심 내용을 다음과 같이 요약할 때, 빈칸 (A)와 (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 본문에 등장한 단어 그대로, 각각 한 단어로 쓸 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px">Heritage <b>(A) __________</b> and energy <b>(B) __________</b> are not necessarily in conflict; energy-saving measures can actually help protect historic buildings from moisture damage.</div>
+<textarea class="essay-input" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans2-1')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans2-1">
+<span class="essay-ans-label">모범답안</span><br>
+<b>(A)</b> preservation &nbsp;|&nbsp; <b>(B)</b> efficiency
+</div>
+</div>
+
+<div class="essay-q">
+<span class="quiz-num">7</span><span class="quiz-type">서술형 2 - 영작</span>
+<div class="quiz-stem" style="margin-top:10px">밑줄 친 우리말과 같은 뜻이 되도록 영어로 옮기시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 완전한 영어 문장으로, 20단어 내외. 'preservation', 'efficiency', 'conflicting'을 반드시 포함할 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#222">유산 보존과 에너지 효율은 상충하는 목표일 필요가 없다.</div>
+<textarea class="essay-input" placeholder="여기에 영작하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans2-2')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans2-2">
+<span class="essay-ans-label">모범답안</span><br>
+Heritage preservation and energy efficiency need not be conflicting aims.
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- ============ 2-3 Retrieval Practice ============ -->
+<section class="passage-page" id="page-3">
+<div class="page-header">
+<div class="page-num">PASSAGE 2-3</div>
+<h1 class="page-title">Retrieval Practice &amp; Memory</h1>
+<div class="page-subtitle">인출 연습과 기억 — 시험이 학습보다 강력한 이유</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(3,1)">① 전문</button>
+<button class="tab-btn" onclick="showTab(3,2)">② 문장분석</button>
+<button class="tab-btn" onclick="showTab(3,3)">③ 핵심단어</button>
+<button class="tab-btn" onclick="showTab(3,4)">④ 전문해석</button>
+<button class="tab-btn" onclick="showTab(3,5)">⑤ 주제·요지</button>
+<button class="tab-btn" onclick="showTab(3,6)">⑥ 배경지식</button>
+<button class="tab-btn" onclick="showTab(3,7)">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="t3-1">
+<h2 class="section-title">Full Passage</h2>
+<div class="full-passage">
+<span class="sent-num">①</span> Retrieval practice is a strategy of bringing information to mind by deliberately trying to recall it. <span class="sent-num">②</span> Recent research in classrooms has shown that repeated testing that includes retrieval practice strengthens memory better than spending the same amount of time reviewing information you have already read does. <span class="sent-num">③</span> In a recent study, one group of students read a 276-word passage on sea otters and then practiced recalling the information, a second group studied the information in four repeated 5-minute study periods, and a third group made concept maps to organize the information by linking together different ideas. <span class="sent-num">④</span> The time spent studying was the same for each group. <span class="sent-num">⑤</span> One week later, the students took a final test. <span class="sent-num">⑥</span> Those who practiced retrieving the information had the best score on the final test. <span class="sent-num">⑦</span> It has been proposed that <u>trying to recall the information</u>, as opposed to just rehearsing the information, results in the type of retrieval that is more likely to trigger reconsolidation, and this additional reconsolidation strengthens the memory.
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="t3-2">
+<h2 class="section-title">Sentence Analysis</h2>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">①</span> Retrieval practice is a strategy of bringing information to mind by deliberately trying to recall it.</div>
+<div class="literal">
+<div class="literal-en">Retrieval practice / is a strategy / of bringing information to mind / by deliberately trying to recall it.</div>
+<div class="literal-ko">인출 연습은 / 전략이다 / 정보를 떠올리는 / 의도적으로 그것을 회상하려고 노력함으로써.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 전치사 + 동명사</span><span class="gr-ex">▶ a strategy of bringing ... by ... trying to recall</span><span class="gr-point">★ of, by 뒤 동명사 사용. 동사원형(bring, try) 불가.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ try to + 동사원형</span><span class="gr-ex">▶ trying to recall it</span><span class="gr-point">★ try to V = '~하려고 노력하다'. try V-ing와 의미 차이 주의.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ by + 동명사 (수단)</span><span class="gr-ex">▶ by deliberately trying to recall it</span><span class="gr-point">★ '~함으로써'. 수단·방법을 나타내는 전치사 by + 동명사.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">②</span> Recent research in classrooms has shown that repeated testing that includes retrieval practice strengthens memory better than spending the same amount of time reviewing information you have already read does.</div>
+<div class="literal">
+<div class="literal-en">Recent research in classrooms / has shown / that repeated testing / that includes retrieval practice / strengthens memory / better than / spending the same amount of time reviewing information / you have already read / does.</div>
+<div class="literal-ko">교실에서의 최근 연구는 / 보여 주었다 / 반복된 시험이 / 인출 연습을 포함하는 / 기억을 강화한다는 것을 / 더 잘 / 같은 시간을 들여 정보를 복습하는 것보다 / 이미 읽은 / (그것이 강화하는 것보다).</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 현재완료 (have shown)</span><span class="gr-ex">▶ Recent research ... has shown that ...</span><span class="gr-point">★ 과거의 연구가 현재까지 영향을 미침을 표현. 'recent'와 잘 어울림.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that의 이중 사용</span><span class="gr-ex">▶ that repeated testing that includes ...</span><span class="gr-point">★ 첫 that은 명사절 접속사(보여준 내용), 둘째 that은 주격 관계대명사(testing 수식).</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 비교급 + than + 동명사 + does</span><span class="gr-ex">▶ better than spending ... does</span><span class="gr-point">★ 비교 대상은 동명사구. 끝의 does는 strengthens memory를 받는 대동사.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 생략</span><span class="gr-ex">▶ information (that) you have already read</span><span class="gr-point">★ 목적격 관계대명사 that/which 생략. information이 read의 목적어.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">③</span> In a recent study, one group of students read a 276-word passage on sea otters and then practiced recalling the information, a second group studied the information in four repeated 5-minute study periods, and a third group made concept maps to organize the information by linking together different ideas.</div>
+<div class="literal">
+<div class="literal-en">In a recent study, / one group of students read a 276-word passage on sea otters and then practiced recalling the information, / a second group studied the information in four repeated 5-minute study periods, / and a third group made concept maps / to organize the information / by linking together different ideas.</div>
+<div class="literal-ko">최근의 연구에서 / 한 집단의 학생들은 해달에 관한 276단어 분량의 글을 읽고 정보를 회상하는 연습을 했고 / 두 번째 집단은 5분짜리 학습 시간 4회를 반복하며 정보를 학습했으며 / 세 번째 집단은 개념도를 만들었다 / 정보를 정리하기 위해 / 서로 다른 생각들을 연결함으로써.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 등위접속사 and의 3중 병렬</span><span class="gr-ex">▶ one group ... read ... practiced, a second group ... studied, and a third group ... made</span><span class="gr-point">★ 세 절이 콤마와 and로 병렬 연결. 각 절이 '주어 + 동사' 구조.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ practice + 동명사</span><span class="gr-ex">▶ practiced recalling the information</span><span class="gr-point">★ practice는 동명사를 목적어로 취하는 동사. to부정사 불가.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ to부정사의 부사적 용법(목적)</span><span class="gr-ex">▶ to organize the information</span><span class="gr-point">★ '~하기 위해'. concept maps를 만든 목적을 표시.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 복합 형용사 (276-word)</span><span class="gr-ex">▶ a 276-word passage</span><span class="gr-point">★ 숫자+단위명사로 만든 형용사. 단위명사는 항상 단수 형태(words 아님).</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">④</span> The time spent studying was the same for each group.</div>
+<div class="literal">
+<div class="literal-en">The time / spent studying / was the same / for each group.</div>
+<div class="literal-ko">시간은 / 학습하는 데 들인 / 같았다 / 각 집단에서.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 과거분사의 후치 수식</span><span class="gr-ex">▶ The time spent studying</span><span class="gr-point">★ 'spent studying'이 The time을 수동의 의미로 수식. '~된, ~ 들인'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ spend + 시간 + V-ing</span><span class="gr-ex">▶ spent studying</span><span class="gr-point">★ '~하는 데 (시간을) 쓰다'. 동명사 형태 필수. to부정사 불가.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑤</span> One week later, the students took a final test.</div>
+<div class="literal">
+<div class="literal-en">One week later, / the students took a final test.</div>
+<div class="literal-ko">일주일 후 / 학생들은 최종 시험을 봤다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 시간 표현 부사구</span><span class="gr-ex">▶ One week later</span><span class="gr-point">★ '~ 후에'. ago(과거 기준) ↔ later(미래/이후 기준) 구분 빈출.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ take a test (시험을 보다)</span><span class="gr-ex">▶ took a final test</span><span class="gr-point">★ take는 시험을 '치르다, 보다'. give는 '시험을 출제하다'.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑥</span> Those who practiced retrieving the information had the best score on the final test.</div>
+<div class="literal">
+<div class="literal-en">Those / who practiced retrieving the information / had the best score / on the final test.</div>
+<div class="literal-ko">사람들이 / 정보를 인출하는 연습을 한 / 최고 점수를 받았다 / 최종 시험에서.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ those who ~ (~한 사람들)</span><span class="gr-ex">▶ Those who practiced retrieving ...</span><span class="gr-point">★ those = people. 관계대명사 who와 함께 자주 쓰이는 빈출 표현.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ practice + 동명사</span><span class="gr-ex">▶ practiced retrieving the information</span><span class="gr-point">★ practice는 동명사를 목적어로. retrieving은 retrieve의 동명사.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 최상급 the best</span><span class="gr-ex">▶ had the best score</span><span class="gr-point">★ good의 불규칙 최상급. the + 최상급 형태로 사용.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑦</span> It has been proposed that trying to recall the information, as opposed to just rehearsing the information, results in the type of retrieval that is more likely to trigger reconsolidation, and this additional reconsolidation strengthens the memory.</div>
+<div class="literal">
+<div class="literal-en">It has been proposed / that trying to recall the information, / as opposed to just rehearsing the information, / results in the type of retrieval / that is more likely to trigger reconsolidation, / and this additional reconsolidation strengthens the memory.</div>
+<div class="literal-ko">제안되어 왔다 / 정보를 회상하려고 노력하는 것이 / 단순히 정보를 시연하는 것과는 달리 / 인출의 유형을 야기한다는 것이 / 재공고화를 일으킬 가능성이 더 높은 / 그리고 이 추가적인 재공고화가 기억을 강화한다는 것이.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ It is proposed that ~ (가주어-진주어)</span><span class="gr-ex">▶ It has been proposed that trying to recall ...</span><span class="gr-point">★ It은 가주어, that 이하가 진주어. 현재완료 수동 'has been proposed' 형태.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 동명사 주어</span><span class="gr-ex">▶ trying to recall the information ... results in</span><span class="gr-point">★ 동명사구 주어는 단수 취급. 동사 results의 -s 일치.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ as opposed to + 명사/동명사</span><span class="gr-ex">▶ as opposed to just rehearsing the information</span><span class="gr-point">★ '~과는 대조적으로'. 뒤에는 명사 또는 동명사 형태.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that (주격)</span><span class="gr-ex">▶ the type of retrieval that is more likely to trigger ...</span><span class="gr-point">★ 선행사 'the type of retrieval'을 수식. 단수 동사 is에 호응.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- ③ 핵심단어 -->
+<div class="tab-content" id="t3-3">
+<h2 class="section-title">Key Vocabulary &amp; Expressions</h2>
+<div class="word-list">
+<div class="word-row"><span class="word-en">retrieval</span><span class="word-ko">인출, 회수</span><span class="word-pos">n.</span><span class="word-derived">retrieve (v.)</span></div>
+<div class="word-row"><span class="word-en">strategy</span><span class="word-ko">전략</span><span class="word-pos">n.</span><span class="word-derived">strategic (adj.), strategize (v.)</span></div>
+<div class="word-row"><span class="word-en">deliberately</span><span class="word-ko">의도적으로, 신중히</span><span class="word-pos">adv.</span><span class="word-derived">deliberate (adj./v.)</span></div>
+<div class="word-row"><span class="word-en">recall</span><span class="word-ko">회상하다, 기억해 내다</span><span class="word-pos">v./n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">repeated</span><span class="word-ko">반복된</span><span class="word-pos">adj.</span><span class="word-derived">repeat (v.), repetition (n.)</span></div>
+<div class="word-row"><span class="word-en">strengthen</span><span class="word-ko">강화하다</span><span class="word-pos">v.</span><span class="word-derived">strength (n.), strong (adj.)</span></div>
+<div class="word-row"><span class="word-en">passage</span><span class="word-ko">(글의) 한 단락, 통로</span><span class="word-pos">n.</span><span class="word-derived">pass (v.)</span></div>
+<div class="word-row"><span class="word-en">sea otter</span><span class="word-ko">해달</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">concept map</span><span class="word-ko">개념도</span><span class="word-pos">n.</span><span class="word-derived">conceptual (adj.)</span></div>
+<div class="word-row"><span class="word-en">organize</span><span class="word-ko">정리하다, 조직하다</span><span class="word-pos">v.</span><span class="word-derived">organization (n.)</span></div>
+<div class="word-row"><span class="word-en">propose</span><span class="word-ko">제안하다</span><span class="word-pos">v.</span><span class="word-derived">proposal (n.), proposition (n.)</span></div>
+<div class="word-row"><span class="word-en">as opposed to</span><span class="word-ko">~과는 대조적으로</span><span class="word-pos">phr.</span><span class="word-derived">oppose (v.), opposition (n.)</span></div>
+<div class="word-row"><span class="word-en">rehearse</span><span class="word-ko">시연하다, 되뇌다</span><span class="word-pos">v.</span><span class="word-derived">rehearsal (n.)</span></div>
+<div class="word-row"><span class="word-en">result in</span><span class="word-ko">~을 야기하다, ~로 이어지다</span><span class="word-pos">phr.v.</span><span class="word-derived">result (n./v.)</span></div>
+<div class="word-row"><span class="word-en">trigger</span><span class="word-ko">촉발하다, 유발하다</span><span class="word-pos">v.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">reconsolidation</span><span class="word-ko">재공고화</span><span class="word-pos">n.</span><span class="word-derived">consolidate (v.), consolidation (n.)</span></div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="t3-4">
+<h2 class="section-title">Full Translation</h2>
+<div class="translation">
+인출 연습은 정보를 의도적으로 회상하려 노력함으로써 머릿속으로 떠올리는 학습 전략이다. 최근 교실에서 이루어진 연구는 인출 연습이 포함된 반복 시험이, 같은 시간을 들여 이미 읽은 정보를 다시 복습하는 것보다 기억을 더 잘 강화한다는 사실을 보여 준다. 한 최근 연구에서는, 한 집단의 학생들은 해달에 관한 276단어짜리 지문을 읽은 뒤 그 정보를 회상하는 연습을 했고, 두 번째 집단은 5분짜리 학습 시간을 네 번 반복하며 정보를 학습했으며, 세 번째 집단은 서로 다른 생각들을 연결한 개념도(concept map)를 만들어 정보를 정리했다. 세 집단이 학습에 들인 시간은 동일했다. 일주일 뒤 학생들은 최종 시험을 치렀고, 그 결과 정보를 인출하는 연습을 한 학생들이 가장 높은 점수를 받았다. 이러한 결과에 대해, 정보를 단순히 되뇌는 것과 달리 회상하려 노력하는 행위는 재공고화(reconsolidation)를 일으킬 가능성이 높은 형태의 인출을 유도하며, 이 추가적인 재공고화가 기억을 한층 더 단단하게 만든다는 설명이 제시되어 왔다.
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="t3-5">
+<h2 class="section-title">Theme · Main Idea · Structure</h2>
+<div class="theme-block">
+<span class="theme-label">주제 THEME</span>
+<div class="theme-content">단순 복습보다 효과적인 학습 전략으로서의 인출 연습</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">요지 MAIN IDEA</span>
+<div class="theme-content">정보를 의도적으로 회상하려 노력하는 인출 연습은 같은 시간을 들인 단순 복습이나 개념도 작성보다 기억을 더 강력하게 강화하는데, 이는 인출이 재공고화를 유발하기 때문이다.</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">구조 STRUCTURE</span>
+<div class="structure-flow">
+<div class="flow-step"><strong>정의</strong>인출 연습의 정의 — 의도적 회상 전략 (문장 ①)</div>
+<div class="flow-step"><strong>주장</strong>반복 시험이 단순 복습보다 기억 강화에 효과적 (문장 ②)</div>
+<div class="flow-step"><strong>실험 설계</strong>세 집단으로 나뉜 학습 비교 실험 (문장 ③④)</div>
+<div class="flow-step"><strong>결과</strong>일주일 뒤 시험에서 인출 연습 집단이 최고점 (문장 ⑤⑥)</div>
+<div class="flow-step"><strong>설명</strong>인출이 재공고화를 유발해 기억을 강화 (문장 ⑦)</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="t3-6">
+<h2 class="section-title">Background Knowledge</h2>
+<div class="bg-block">
+<span class="bg-title">▶ 인출 연습 (Retrieval Practice) &amp; 시험 효과(Testing Effect)</span>
+인지심리학자 헨리 뢰디거(Henry L. Roediger III)와 제프리 카픽(Jeffrey D. Karpicke)이 2006년 발표한 'The Power of Testing Memory' 연구에서 본격적으로 알려진 개념이다. 학생들이 단순히 자료를 다시 읽는 것보다, 책을 덮고 떠올려 보는 행위가 장기 기억 형성에 훨씬 효과적임을 입증했다. 'Testing Effect'라고도 불린다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 기억 공고화 (Consolidation) &amp; 재공고화 (Reconsolidation)</span>
+새로운 정보가 단기 기억에서 장기 기억으로 자리 잡는 과정을 <b>공고화(consolidation)</b>라 한다. 한 번 공고화된 기억도 다시 떠올려질 때마다 일시적으로 불안정해졌다가 다시 안정화되는데, 이 과정을 <b>재공고화(reconsolidation)</b>라고 부른다. 재공고화 때마다 기억은 강화되거나 수정될 수 있다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 시연(Rehearsal) vs 인출(Retrieval)</span>
+<b>시연(rehearsal)</b>은 정보를 보면서 또는 들으면서 그대로 반복하는 수동적 행위이고, <b>인출(retrieval)</b>은 자료를 보지 않고 능동적으로 떠올리는 행위이다. 인지적 노력의 양이 다르며, 효과 차이도 크다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 학습 전략 비교</span>
+본문에서 비교한 세 가지 전략 — <b>인출 연습 / 반복 학습(repeated study) / 개념도(concept map)</b>는 모두 흔히 권장되는 방법이지만, 장기 기억 측면에서는 인출 연습이 가장 효과적임이 여러 메타분석에서도 확인되었다. 'Make It Stick'(Brown et al., 2014) 같은 인지과학 대중서가 이를 널리 알렸다.
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="t3-7">
+<h2 class="section-title">Practice Quiz</h2>
+
+<!-- Q1 주제 -->
+<div class="quiz-q">
+<span class="quiz-num">1</span><span class="quiz-type">주제 추론</span>
+<div class="quiz-stem">윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q3-1',this,false)"><span class="opt-num">①</span>해달 보호의 생태학적 중요성</li>
+<li class="quiz-opt" onclick="check('q3-1',this,false)"><span class="opt-num">②</span>개념도 작성이 학습에 미치는 효과</li>
+<li class="quiz-opt" onclick="check('q3-1',this,true)"><span class="opt-num">③</span>인출 연습이 기억 강화에 미치는 우월한 효과</li>
+<li class="quiz-opt" onclick="check('q3-1',this,false)"><span class="opt-num">④</span>학습 시간과 시험 점수의 정량적 관계</li>
+<li class="quiz-opt" onclick="check('q3-1',this,false)"><span class="opt-num">⑤</span>교실 환경이 학생 성취도에 미치는 영향</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-1"></div>
+<button class="reset-btn" onclick="resetQuiz('q3-1')">↺ 초기화</button>
+</div>
+
+<!-- Q2 빈칸 -->
+<div class="quiz-q">
+<span class="quiz-num">2</span><span class="quiz-type">빈칸 추론</span>
+<div class="quiz-stem">다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</div>
+<div class="quiz-passage">It has been proposed that <b>__________</b>, as opposed to just rehearsing the information, results in the type of retrieval that is more likely to trigger reconsolidation.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q3-2',this,false)"><span class="opt-num">①</span>reading the information aloud</li>
+<li class="quiz-opt" onclick="check('q3-2',this,true)"><span class="opt-num">②</span>trying to recall the information</li>
+<li class="quiz-opt" onclick="check('q3-2',this,false)"><span class="opt-num">③</span>writing a summary of the passage</li>
+<li class="quiz-opt" onclick="check('q3-2',this,false)"><span class="opt-num">④</span>watching educational videos repeatedly</li>
+<li class="quiz-opt" onclick="check('q3-2',this,false)"><span class="opt-num">⑤</span>discussing the topic with classmates</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-2"></div>
+<button class="reset-btn" onclick="resetQuiz('q3-2')">↺ 초기화</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-q">
+<span class="quiz-num">3</span><span class="quiz-type">어법 오류</span>
+<div class="quiz-stem">다음 밑줄 친 부분 중 어법상 <b>틀린 것</b>은?</div>
+<div class="quiz-passage">Retrieval practice is a strategy of <u>① bringing</u> information to mind by deliberately <u>② trying</u> to recall it. Recent research has shown that repeated testing <u>③ that</u> includes retrieval practice <u>④ strengthen</u> memory better than spending the same time reviewing information <u>⑤ does</u>.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q3-3',this,false)"><span class="opt-num">①</span>bringing</li>
+<li class="quiz-opt" onclick="check('q3-3',this,false)"><span class="opt-num">②</span>trying</li>
+<li class="quiz-opt" onclick="check('q3-3',this,false)"><span class="opt-num">③</span>that</li>
+<li class="quiz-opt" onclick="check('q3-3',this,true)"><span class="opt-num">④</span>strengthen</li>
+<li class="quiz-opt" onclick="check('q3-3',this,false)"><span class="opt-num">⑤</span>does</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-3"></div>
+<button class="reset-btn" onclick="resetQuiz('q3-3')">↺ 초기화</button>
+</div>
+
+<!-- Q4 내용 불일치 -->
+<div class="quiz-q">
+<span class="quiz-num">4</span><span class="quiz-type">내용 불일치</span>
+<div class="quiz-stem">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q3-4',this,false)"><span class="opt-num">①</span>인출 연습은 정보를 의도적으로 회상하려는 전략이다.</li>
+<li class="quiz-opt" onclick="check('q3-4',this,false)"><span class="opt-num">②</span>실험에서 한 집단은 해달에 관한 글을 읽고 회상 연습을 했다.</li>
+<li class="quiz-opt" onclick="check('q3-4',this,true)"><span class="opt-num">③</span>세 집단의 학습 시간은 서로 달랐다.</li>
+<li class="quiz-opt" onclick="check('q3-4',this,false)"><span class="opt-num">④</span>일주일 후 시험에서 인출 연습 집단이 최고 점수를 받았다.</li>
+<li class="quiz-opt" onclick="check('q3-4',this,false)"><span class="opt-num">⑤</span>인출 행위는 재공고화를 유발해 기억을 강화한다고 제안되었다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-4"></div>
+<button class="reset-btn" onclick="resetQuiz('q3-4')">↺ 초기화</button>
+</div>
+
+<!-- Q5 글의 순서 -->
+<div class="quiz-q">
+<span class="quiz-num">5</span><span class="quiz-type">글의 순서</span>
+<div class="quiz-stem">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage"><b>[주어진 글]</b> Retrieval practice is a strategy of bringing information to mind by deliberately trying to recall it. Recent research in classrooms has shown that repeated testing strengthens memory better than reviewing information you have already read.<br><br>
+<b>(A)</b> The time spent studying was the same for each group. One week later, the students took a final test.<br><br>
+<b>(B)</b> In a recent study, one group of students read a passage on sea otters and practiced recalling the information, a second group studied in four repeated 5-minute periods, and a third group made concept maps.<br><br>
+<b>(C)</b> Those who practiced retrieving the information had the best score on the final test. It has been proposed that trying to recall, as opposed to just rehearsing, triggers reconsolidation that strengthens memory.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q3-5',this,false)"><span class="opt-num">①</span>(A) - (B) - (C)</li>
+<li class="quiz-opt" onclick="check('q3-5',this,false)"><span class="opt-num">②</span>(A) - (C) - (B)</li>
+<li class="quiz-opt" onclick="check('q3-5',this,true)"><span class="opt-num">③</span>(B) - (A) - (C)</li>
+<li class="quiz-opt" onclick="check('q3-5',this,false)"><span class="opt-num">④</span>(B) - (C) - (A)</li>
+<li class="quiz-opt" onclick="check('q3-5',this,false)"><span class="opt-num">⑤</span>(C) - (A) - (B)</li>
+</ul>
+<div class="quiz-fb" id="fb-q3-5"></div>
+<button class="reset-btn" onclick="resetQuiz('q3-5')">↺ 초기화</button>
+</div>
+
+<!-- 서술형 -->
+<div class="essay-q">
+<span class="quiz-num">6</span><span class="quiz-type">서술형 1 - 빈칸 요약</span>
+<div class="quiz-stem" style="margin-top:10px">윗글의 핵심 내용을 다음과 같이 요약할 때, 빈칸 (A)와 (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 본문에 등장한 단어 그대로, 각각 한 단어로 쓸 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px">Actively trying to <b>(A) __________</b> information strengthens memory more effectively than simply <b>(B) __________</b> it, because retrieval triggers reconsolidation.</div>
+<textarea class="essay-input" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans3-1')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans3-1">
+<span class="essay-ans-label">모범답안</span><br>
+<b>(A)</b> recall &nbsp;|&nbsp; <b>(B)</b> rehearsing
+</div>
+</div>
+
+<div class="essay-q">
+<span class="quiz-num">7</span><span class="quiz-type">서술형 2 - 영작</span>
+<div class="quiz-stem" style="margin-top:10px">밑줄 친 우리말과 같은 뜻이 되도록 영어로 옮기시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 완전한 영어 문장으로, 15단어 내외. 'practiced', 'retrieving', 'best score'를 반드시 포함할 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#222">정보를 인출하는 연습을 한 학생들이 최종 시험에서 최고 점수를 받았다.</div>
+<textarea class="essay-input" placeholder="여기에 영작하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans3-2')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans3-2">
+<span class="essay-ans-label">모범답안</span><br>
+Those who practiced retrieving the information had the best score on the final test.
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- ============ 2-4 Satisficing ============ -->
+<section class="passage-page" id="page-4">
+<div class="page-header">
+<div class="page-num">PASSAGE 2-4</div>
+<h1 class="page-title">Satisficing in Decision Making</h1>
+<div class="page-subtitle">의사결정의 만족화 기법 — Herbert Simon의 통찰</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(4,1)">① 전문</button>
+<button class="tab-btn" onclick="showTab(4,2)">② 문장분석</button>
+<button class="tab-btn" onclick="showTab(4,3)">③ 핵심단어</button>
+<button class="tab-btn" onclick="showTab(4,4)">④ 전문해석</button>
+<button class="tab-btn" onclick="showTab(4,5)">⑤ 주제·요지</button>
+<button class="tab-btn" onclick="showTab(4,6)">⑥ 배경지식</button>
+<button class="tab-btn" onclick="showTab(4,7)">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="t4-1">
+<h2 class="section-title">Full Passage</h2>
+<div class="full-passage">
+<span class="sent-num">①</span> A simplifying technique which might be used in decision making has been described by Herbert A. Simon. <span class="sent-num">②</span> The fundamental idea is that rather than expend time and effort in a bid to maximize utility, people are generally content to <u>set a minimum acceptable level which will satisfy them but be short of the maximum</u>. <span class="sent-num">③</span> This may apply especially in the case of sequential decisions. <span class="sent-num">④</span> For example, in buying a house, houses come onto the market continually and it would be difficult to establish that a given house was actually the optimum choice, since a better one might appear the next day. <span class="sent-num">⑤</span> Thus, buyers may set acceptable levels, either for a total utility or on key aspects of the properties, and choose the first property that meets all their minimum requirements. <span class="sent-num">⑥</span> Should the initial minimum requirements prove too ambitious, Simon suggests that the level is gradually adjusted in the light of the average values present in the market, so that the decision maker may become more realistic about his or her criteria in the light of experience.
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="t4-2">
+<h2 class="section-title">Sentence Analysis</h2>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">①</span> A simplifying technique which might be used in decision making has been described by Herbert A. Simon.</div>
+<div class="literal">
+<div class="literal-en">A simplifying technique / which might be used in decision making / has been described / by Herbert A. Simon.</div>
+<div class="literal-ko">단순화 기법이 / 의사결정에 사용될 수 있는 / 기술되어 왔다 / Herbert A. Simon에 의해.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 which (주격)</span><span class="gr-ex">▶ A simplifying technique which might be used ...</span><span class="gr-point">★ 선행사 A simplifying technique을 수식. 사물 선행사 + which.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 현재완료 수동태 (has been + p.p.)</span><span class="gr-ex">▶ has been described by Herbert A. Simon</span><span class="gr-point">★ 현재완료와 수동태 결합. '~에 의해 기술되어 왔다'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 현재분사의 형용사적 용법</span><span class="gr-ex">▶ A simplifying technique</span><span class="gr-point">★ simplifying이 명사 technique을 능동의 의미로 수식. '단순화하는'.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">②</span> The fundamental idea is that rather than expend time and effort in a bid to maximize utility, people are generally content to set a minimum acceptable level which will satisfy them but be short of the maximum.</div>
+<div class="literal">
+<div class="literal-en">The fundamental idea is / that rather than expend time and effort / in a bid to maximize utility, / people are generally content / to set a minimum acceptable level / which will satisfy them but be short of the maximum.</div>
+<div class="literal-ko">기본 개념은 ~이다 / 시간과 노력을 들이기보다는 / 효용을 극대화하려는 시도로 / 사람들은 일반적으로 만족한다 / 최소한의 수용 가능한 수준을 설정하는 데 / 자신을 만족시키되 최대치에는 못 미치는.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ rather than + 동사원형</span><span class="gr-ex">▶ rather than expend time and effort</span><span class="gr-point">★ '~하기보다는'. than 뒤에 동사원형 또는 동명사 형태 가능.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ in a bid to + 동사원형</span><span class="gr-ex">▶ in a bid to maximize utility</span><span class="gr-point">★ '~하려는 시도로'. in an attempt to / in order to와 동의 표현.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ be content to + 동사원형</span><span class="gr-ex">▶ are generally content to set ...</span><span class="gr-point">★ '~하는 데 만족하다'. be satisfied to V와 유사한 패턴.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 which + 동사 병렬</span><span class="gr-ex">▶ which will satisfy them but (will) be short of ...</span><span class="gr-point">★ which 절에서 두 동사가 but으로 병렬. 두 번째 will은 생략된 형태.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">③</span> This may apply especially in the case of sequential decisions.</div>
+<div class="literal">
+<div class="literal-en">This may apply / especially / in the case of sequential decisions.</div>
+<div class="literal-ko">이것은 적용될 수 있다 / 특히 / 순차적 의사결정의 경우에.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 조동사 may (가능성)</span><span class="gr-ex">▶ may apply</span><span class="gr-point">★ '~일 수 있다, ~할지도 모른다'. 약한 가능성·추측.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ in the case of + 명사</span><span class="gr-ex">▶ in the case of sequential decisions</span><span class="gr-point">★ '~의 경우에'. 'in case of(만약 ~의 경우에)'와 의미 차이 주의.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">④</span> For example, in buying a house, houses come onto the market continually and it would be difficult to establish that a given house was actually the optimum choice, since a better one might appear the next day.</div>
+<div class="literal">
+<div class="literal-en">For example, / in buying a house, / houses come onto the market continually / and it would be difficult / to establish / that a given house was actually the optimum choice, / since a better one might appear the next day.</div>
+<div class="literal-ko">예를 들어 / 집을 살 때 / 집은 시장에 계속 나오며 / 어려울 것이다 / 입증하는 것이 / 어떤 한 집이 실제로 최적의 선택이었는지를 / 더 좋은 집이 다음 날 나타날 수 있기 때문에.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ in + 동명사 (~할 때)</span><span class="gr-ex">▶ in buying a house</span><span class="gr-point">★ '~할 때'. when buying과 동의. 전치사 in 뒤 동명사.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 가주어 it ~ 진주어 to부정사</span><span class="gr-ex">▶ it would be difficult to establish that ...</span><span class="gr-point">★ It은 가주어, to establish 이하가 진주어. that절은 establish의 목적어.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 가정법 표현 (would be)</span><span class="gr-ex">▶ it would be difficult ... a better one might appear</span><span class="gr-point">★ 가정/추측의 would, might. 미래의 가능성을 완곡하게 표현.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 접속사 since (이유)</span><span class="gr-ex">▶ since a better one might appear ...</span><span class="gr-point">★ '~ 때문에' (이유). because와 동의. 시간의 since('~ 이래로')와 구분.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑤</span> Thus, buyers may set acceptable levels, either for a total utility or on key aspects of the properties, and choose the first property that meets all their minimum requirements.</div>
+<div class="literal">
+<div class="literal-en">Thus, / buyers may set acceptable levels, / either for a total utility / or on key aspects of the properties, / and choose the first property / that meets all their minimum requirements.</div>
+<div class="literal-ko">따라서 / 구매자들은 수용 가능한 수준을 설정하고 / 전체 효용에 대해서든 / 매물의 핵심적인 측면에 대해서든 / 첫 번째 매물을 선택할 수 있다 / 자신들의 모든 최소 요건을 충족하는.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 상관접속사 either A or B</span><span class="gr-ex">▶ either for a total utility or on key aspects</span><span class="gr-point">★ '~이든 ~이든'. A와 B는 같은 형식의 전치사구 'for + 명사', 'on + 명사'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 조동사 + 두 동사의 병렬</span><span class="gr-ex">▶ may set ... and choose ...</span><span class="gr-point">★ may의 영향이 set과 choose에 모두 미침. 두 동사 모두 동사원형.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that (주격)</span><span class="gr-ex">▶ the first property that meets all their minimum requirements</span><span class="gr-point">★ 'the first/last + 명사' 다음에는 that을 선호. 동사 meets에 -s 일치.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑥</span> Should the initial minimum requirements prove too ambitious, Simon suggests that the level is gradually adjusted in the light of the average values present in the market, so that the decision maker may become more realistic about his or her criteria in the light of experience.</div>
+<div class="literal">
+<div class="literal-en">Should the initial minimum requirements prove too ambitious, / Simon suggests / that the level is gradually adjusted / in the light of the average values present in the market, / so that the decision maker may become more realistic / about his or her criteria / in the light of experience.</div>
+<div class="literal-ko">초기 최소 요건이 너무 야심 차다고 판명되면 / Simon은 제안한다 / 그 수준이 점진적으로 조정되어야 한다고 / 시장에 있는 평균값에 비추어 / 그래서 의사결정자가 더 현실적이 되도록 / 자신의 기준에 대해 / 경험에 비추어.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 가정법 도치 (Should + S + V)</span><span class="gr-ex">▶ Should the initial minimum requirements prove ...</span><span class="gr-point">★ If they should prove ~의 If 생략 + Should 도치. '만약 ~한다면'(가능성 낮음).</span></li>
+<li class="grammar-item"><span class="gr-name">◆ prove + 형용사 보어</span><span class="gr-ex">▶ prove too ambitious</span><span class="gr-point">★ prove는 2형식 자동사로도 쓰여 '~로 판명되다' 의미. 보어로 형용사.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ in the light of (~에 비추어)</span><span class="gr-ex">▶ in the light of the average values ... in the light of experience</span><span class="gr-point">★ '~에 비추어, ~을 고려하여'. 한 문장 내 두 번 반복되어 강조.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ so that S may V (~하도록)</span><span class="gr-ex">▶ so that the decision maker may become more realistic</span><span class="gr-point">★ 목적의 부사절. 'in order that'와 동의. may 대신 can도 가능.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 분사구문 / 후치 수식</span><span class="gr-ex">▶ the average values present in the market</span><span class="gr-point">★ 'present in the market'이 the average values를 후치 수식. '시장에 존재하는'.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- ③ 핵심단어 -->
+<div class="tab-content" id="t4-3">
+<h2 class="section-title">Key Vocabulary &amp; Expressions</h2>
+<div class="word-list">
+<div class="word-row"><span class="word-en">simplify</span><span class="word-ko">단순화하다</span><span class="word-pos">v.</span><span class="word-derived">simple (adj.), simplification (n.)</span></div>
+<div class="word-row"><span class="word-en">decision making</span><span class="word-ko">의사결정</span><span class="word-pos">n.</span><span class="word-derived">decide (v.), decisive (adj.)</span></div>
+<div class="word-row"><span class="word-en">describe</span><span class="word-ko">기술하다, 묘사하다</span><span class="word-pos">v.</span><span class="word-derived">description (n.), descriptive (adj.)</span></div>
+<div class="word-row"><span class="word-en">fundamental</span><span class="word-ko">기본적인, 근본적인</span><span class="word-pos">adj.</span><span class="word-derived">fundament (n.), fundamentally (adv.)</span></div>
+<div class="word-row"><span class="word-en">expend</span><span class="word-ko">(시간·노력을) 들이다, 소비하다</span><span class="word-pos">v.</span><span class="word-derived">expense (n.), expenditure (n.)</span></div>
+<div class="word-row"><span class="word-en">maximize</span><span class="word-ko">극대화하다</span><span class="word-pos">v.</span><span class="word-derived">maximum (n./adj.), maximal (adj.)</span></div>
+<div class="word-row"><span class="word-en">utility</span><span class="word-ko">효용, 유용성</span><span class="word-pos">n.</span><span class="word-derived">utilize (v.), useful (adj.)</span></div>
+<div class="word-row"><span class="word-en">acceptable</span><span class="word-ko">수용 가능한</span><span class="word-pos">adj.</span><span class="word-derived">accept (v.), acceptance (n.)</span></div>
+<div class="word-row"><span class="word-en">be short of</span><span class="word-ko">~에 못 미치다, 부족하다</span><span class="word-pos">phr.</span><span class="word-derived">shortage (n.)</span></div>
+<div class="word-row"><span class="word-en">sequential</span><span class="word-ko">순차적인, 연속적인</span><span class="word-pos">adj.</span><span class="word-derived">sequence (n.)</span></div>
+<div class="word-row"><span class="word-en">establish</span><span class="word-ko">입증하다, 확립하다</span><span class="word-pos">v.</span><span class="word-derived">establishment (n.)</span></div>
+<div class="word-row"><span class="word-en">optimum</span><span class="word-ko">최적의</span><span class="word-pos">adj./n.</span><span class="word-derived">optimal (adj.), optimize (v.)</span></div>
+<div class="word-row"><span class="word-en">aspect</span><span class="word-ko">측면, 양상</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">requirement</span><span class="word-ko">요건, 필수 조건</span><span class="word-pos">n.</span><span class="word-derived">require (v.)</span></div>
+<div class="word-row"><span class="word-en">ambitious</span><span class="word-ko">야심 찬</span><span class="word-pos">adj.</span><span class="word-derived">ambition (n.)</span></div>
+<div class="word-row"><span class="word-en">in the light of</span><span class="word-ko">~에 비추어</span><span class="word-pos">phr.</span><span class="word-derived">light (n.)</span></div>
+<div class="word-row"><span class="word-en">criterion</span><span class="word-ko">기준 (pl. criteria)</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="t4-4">
+<h2 class="section-title">Full Translation</h2>
+<div class="translation">
+의사결정에 활용할 수 있는 한 가지 단순화 기법은 Herbert A. Simon에 의해 제시된 바 있다. 그 핵심 개념은, 효용을 극대화하기 위해 시간과 노력을 들이기보다는, 사람들은 보통 자기 자신을 만족시키되 최댓값에는 못 미치는 '최소한의 수용 가능한 수준'을 설정하는 데 만족한다는 것이다. 이런 방식은 특히 순차적 의사결정의 경우에 적용된다. 예컨대 집을 살 때, 매물은 시장에 끊임없이 나오기 때문에 어떤 집이 실제로 최적의 선택이었는지를 입증하기 어렵다. 더 나은 집이 바로 다음 날 등장할 수도 있기 때문이다. 따라서 구매자들은 전체 효용에 대해서든, 매물의 핵심적인 측면에 대해서든 자신만의 수용 가능한 수준을 정해 두고, 그 모든 최소 요건을 충족하는 첫 번째 매물을 선택하게 된다. 만약 처음 설정한 최소 요건이 지나치게 야심 차다고 판명되면, 시장의 평균적 가치에 비추어 그 수준을 점차 조정해 나가야 하며, 그래야 의사결정자는 자신의 경험을 바탕으로 자신의 기준에 대해 더 현실적이 될 수 있다고 Simon은 제안한다.
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="t4-5">
+<h2 class="section-title">Theme · Main Idea · Structure</h2>
+<div class="theme-block">
+<span class="theme-label">주제 THEME</span>
+<div class="theme-content">효용 극대화 대신 만족 가능한 최소 기준을 설정하는 의사결정 기법(만족화)</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">요지 MAIN IDEA</span>
+<div class="theme-content">Herbert Simon은 사람들이 효용을 극대화하기보다 '최소한의 수용 가능한 수준'을 설정해 그 기준을 충족하는 첫 선택을 받아들이는 만족화 기법을 사용하며, 경험을 통해 그 기준을 점차 현실에 맞게 조정한다고 제안한다.</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">구조 STRUCTURE</span>
+<div class="structure-flow">
+<div class="flow-step"><strong>도입</strong>Simon이 제시한 의사결정 단순화 기법 (문장 ①)</div>
+<div class="flow-step"><strong>핵심 개념</strong>최대화가 아닌 '최소 수용 수준' 설정 (문장 ②)</div>
+<div class="flow-step"><strong>적용 영역</strong>순차적 의사결정에 특히 유용 (문장 ③)</div>
+<div class="flow-step"><strong>예시</strong>주택 구매 — 최적 입증의 어려움 (문장 ④)</div>
+<div class="flow-step"><strong>전략</strong>최소 요건을 충족하는 첫 매물 선택 (문장 ⑤)</div>
+<div class="flow-step"><strong>보완</strong>경험과 시장 평균에 비추어 기준의 점진적 조정 (문장 ⑥)</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="t4-6">
+<h2 class="section-title">Background Knowledge</h2>
+<div class="bg-block">
+<span class="bg-title">▶ Herbert A. Simon &amp; 만족화(Satisficing)</span>
+허버트 사이먼(1916-2001)은 미국의 경제학자·인지심리학자·인공지능 선구자로, 1978년 노벨 경제학상을 수상했다. 그는 'satisfy'와 'suffice'를 합쳐 만든 신조어 <b>satisficing</b>을 통해, 인간이 모든 정보를 처리해 효용을 극대화하지 못한다는 '제한된 합리성(bounded rationality)' 이론을 제시했다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 효용 극대화 (Utility Maximization) vs 만족화 (Satisficing)</span>
+전통 경제학은 인간이 모든 대안을 비교해 최고의 효용을 주는 선택을 한다고 가정한다(<b>maximizing</b>). 그러나 현실에서 사람들은 인지·시간·정보의 한계 때문에 '충분히 좋은' 대안에서 멈춘다(<b>satisficing</b>). 사이먼은 이것이 비합리가 아니라, 현실 조건에서 가장 합리적인 전략임을 강조했다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 순차적 의사결정 (Sequential Decisions)</span>
+대안이 한 번에 모두 주어지지 않고 시간차를 두고 등장하는 결정 상황. 주택 구매, 구직, 결혼 상대 선택 등이 대표적 예다. '비서 문제(secretary problem)'로 불리는 수학 모형도 같은 구조를 가진다 — 후보가 차례로 나타날 때 어느 시점에 멈출지가 핵심.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 기준의 동적 조정 (Dynamic Aspiration Level)</span>
+사이먼은 최소 수용 수준이 고정된 것이 아니라, 시장 평균과 경험에 따라 조정된다고 보았다. 너무 높으면 어떤 대안도 충족하지 못해 결정이 무한히 미뤄지고, 너무 낮으면 손해를 본다. 학습을 통한 기준의 현실화가 합리적 의사결정의 핵심이다.
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="t4-7">
+<h2 class="section-title">Practice Quiz</h2>
+
+<!-- Q1 주제 -->
+<div class="quiz-q">
+<span class="quiz-num">1</span><span class="quiz-type">주제 추론</span>
+<div class="quiz-stem">윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q4-1',this,false)"><span class="opt-num">①</span>주택 시장에서 최적가를 찾는 협상 전략</li>
+<li class="quiz-opt" onclick="check('q4-1',this,false)"><span class="opt-num">②</span>경제학에서의 효용 극대화 이론의 발전사</li>
+<li class="quiz-opt" onclick="check('q4-1',this,true)"><span class="opt-num">③</span>최소 수용 수준을 설정하는 만족화 의사결정 기법</li>
+<li class="quiz-opt" onclick="check('q4-1',this,false)"><span class="opt-num">④</span>장기 투자 결정에서의 위험 관리 방법</li>
+<li class="quiz-opt" onclick="check('q4-1',this,false)"><span class="opt-num">⑤</span>인공지능을 활용한 자동 의사결정 시스템</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-1"></div>
+<button class="reset-btn" onclick="resetQuiz('q4-1')">↺ 초기화</button>
+</div>
+
+<!-- Q2 빈칸 -->
+<div class="quiz-q">
+<span class="quiz-num">2</span><span class="quiz-type">빈칸 추론</span>
+<div class="quiz-stem">다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</div>
+<div class="quiz-passage">The fundamental idea is that rather than expend time and effort in a bid to maximize utility, people are generally content to <b>__________</b>.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q4-2',this,false)"><span class="opt-num">①</span>delay every decision until all options are known</li>
+<li class="quiz-opt" onclick="check('q4-2',this,true)"><span class="opt-num">②</span>set a minimum acceptable level which will satisfy them but be short of the maximum</li>
+<li class="quiz-opt" onclick="check('q4-2',this,false)"><span class="opt-num">③</span>compare every available choice in extreme detail</li>
+<li class="quiz-opt" onclick="check('q4-2',this,false)"><span class="opt-num">④</span>rely entirely on professional advice and expert opinion</li>
+<li class="quiz-opt" onclick="check('q4-2',this,false)"><span class="opt-num">⑤</span>follow the choices most people in the market are making</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-2"></div>
+<button class="reset-btn" onclick="resetQuiz('q4-2')">↺ 초기화</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-q">
+<span class="quiz-num">3</span><span class="quiz-type">어법 오류</span>
+<div class="quiz-stem">다음 밑줄 친 부분 중 어법상 <b>틀린 것</b>은?</div>
+<div class="quiz-passage">A simplifying technique <u>① which</u> might be used in decision making <u>② has been described</u> by Herbert A. Simon. The fundamental idea is <u>③ that</u> rather than <u>④ expending</u> time and effort in a bid to maximize utility, people are generally content to set a minimum acceptable level <u>⑤ which</u> will satisfy them.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q4-3',this,false)"><span class="opt-num">①</span>which</li>
+<li class="quiz-opt" onclick="check('q4-3',this,false)"><span class="opt-num">②</span>has been described</li>
+<li class="quiz-opt" onclick="check('q4-3',this,false)"><span class="opt-num">③</span>that</li>
+<li class="quiz-opt" onclick="check('q4-3',this,true)"><span class="opt-num">④</span>expending</li>
+<li class="quiz-opt" onclick="check('q4-3',this,false)"><span class="opt-num">⑤</span>which</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-3"></div>
+<button class="reset-btn" onclick="resetQuiz('q4-3')">↺ 초기화</button>
+</div>
+
+<!-- Q4 내용 불일치 -->
+<div class="quiz-q">
+<span class="quiz-num">4</span><span class="quiz-type">내용 불일치</span>
+<div class="quiz-stem">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q4-4',this,false)"><span class="opt-num">①</span>Simon의 기법은 의사결정의 단순화를 목표로 한다.</li>
+<li class="quiz-opt" onclick="check('q4-4',this,true)"><span class="opt-num">②</span>사람들은 일반적으로 효용을 최대화하기 위해 모든 대안을 비교한다.</li>
+<li class="quiz-opt" onclick="check('q4-4',this,false)"><span class="opt-num">③</span>이 기법은 특히 순차적 의사결정 상황에서 유용하다.</li>
+<li class="quiz-opt" onclick="check('q4-4',this,false)"><span class="opt-num">④</span>주택 구매에서는 최적의 선택을 사후에 입증하기 어렵다.</li>
+<li class="quiz-opt" onclick="check('q4-4',this,false)"><span class="opt-num">⑤</span>최소 요건이 지나치면 시장 평균에 따라 점진적으로 조정해야 한다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-4"></div>
+<button class="reset-btn" onclick="resetQuiz('q4-4')">↺ 초기화</button>
+</div>
+
+<!-- Q5 글의 순서 -->
+<div class="quiz-q">
+<span class="quiz-num">5</span><span class="quiz-type">글의 순서</span>
+<div class="quiz-stem">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage"><b>[주어진 글]</b> A simplifying technique which might be used in decision making has been described by Herbert A. Simon. The fundamental idea is that rather than expend time and effort to maximize utility, people are generally content to set a minimum acceptable level.<br><br>
+<b>(A)</b> Thus, buyers may set acceptable levels, either for a total utility or on key aspects of the properties, and choose the first property that meets all their minimum requirements.<br><br>
+<b>(B)</b> This may apply especially in the case of sequential decisions. For example, in buying a house, houses come onto the market continually and it would be difficult to establish that a given house was actually the optimum choice.<br><br>
+<b>(C)</b> Should the initial minimum requirements prove too ambitious, Simon suggests that the level is gradually adjusted in the light of the average values present in the market.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q4-5',this,false)"><span class="opt-num">①</span>(A) - (B) - (C)</li>
+<li class="quiz-opt" onclick="check('q4-5',this,false)"><span class="opt-num">②</span>(A) - (C) - (B)</li>
+<li class="quiz-opt" onclick="check('q4-5',this,true)"><span class="opt-num">③</span>(B) - (A) - (C)</li>
+<li class="quiz-opt" onclick="check('q4-5',this,false)"><span class="opt-num">④</span>(B) - (C) - (A)</li>
+<li class="quiz-opt" onclick="check('q4-5',this,false)"><span class="opt-num">⑤</span>(C) - (A) - (B)</li>
+</ul>
+<div class="quiz-fb" id="fb-q4-5"></div>
+<button class="reset-btn" onclick="resetQuiz('q4-5')">↺ 초기화</button>
+</div>
+
+<!-- 서술형 -->
+<div class="essay-q">
+<span class="quiz-num">6</span><span class="quiz-type">서술형 1 - 빈칸 요약</span>
+<div class="quiz-stem" style="margin-top:10px">윗글의 핵심 내용을 다음과 같이 요약할 때, 빈칸 (A)와 (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 본문에 등장한 단어 그대로, 각각 한 단어로 쓸 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px">According to Simon, instead of seeking to <b>(A) __________</b> utility, people set a minimum <b>(B) __________</b> level and choose the first option that meets it, adjusting the level later based on experience.</div>
+<textarea class="essay-input" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans4-1')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans4-1">
+<span class="essay-ans-label">모범답안</span><br>
+<b>(A)</b> maximize &nbsp;|&nbsp; <b>(B)</b> acceptable
+</div>
+</div>
+
+<div class="essay-q">
+<span class="quiz-num">7</span><span class="quiz-type">서술형 2 - 영작</span>
+<div class="quiz-stem" style="margin-top:10px">밑줄 친 우리말과 같은 뜻이 되도록 영어로 옮기시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 완전한 영어 문장으로, 20단어 내외. 'rather than', 'maximize', 'minimum'을 반드시 포함할 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#222">사람들은 효용을 극대화하려고 노력하기보다는 최소한의 수용 가능한 수준을 설정하는 데 만족한다.</div>
+<textarea class="essay-input" placeholder="여기에 영작하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans4-2')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans4-2">
+<span class="essay-ans-label">모범답안</span><br>
+Rather than trying to maximize utility, people are content to set a minimum acceptable level.
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- ============ 2-5 Eco-Fashion ============ -->
+<section class="passage-page" id="page-5">
+<div class="page-header">
+<div class="page-num">PASSAGE 2-5</div>
+<h1 class="page-title">Eco-Fashion &amp; Sustainability</h1>
+<div class="page-subtitle">친환경 패션과 지속가능성 — 패션과 환경의 모순</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(5,1)">① 전문</button>
+<button class="tab-btn" onclick="showTab(5,2)">② 문장분석</button>
+<button class="tab-btn" onclick="showTab(5,3)">③ 핵심단어</button>
+<button class="tab-btn" onclick="showTab(5,4)">④ 전문해석</button>
+<button class="tab-btn" onclick="showTab(5,5)">⑤ 주제·요지</button>
+<button class="tab-btn" onclick="showTab(5,6)">⑥ 배경지식</button>
+<button class="tab-btn" onclick="showTab(5,7)">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="t5-1">
+<h2 class="section-title">Full Passage</h2>
+<div class="full-passage">
+<span class="sent-num">①</span> Within the garment design field, prioritizing the environmental impact of a product is commonly known as eco-fashion. <span class="sent-num">②</span> Eco-fashion argues for a more environmentally sustainable production and consumption of garments. <span class="sent-num">③</span> Negative environmental impacts can occur at every point along the life of a product, from production to consumption to disposal. <span class="sent-num">④</span> While these negative impacts are present in many aspects of the textile industry, they are particularly prevalent within the fashion industry. <span class="sent-num">⑤</span> There is a seemingly inherent contradiction between fashion and environmental sustainability. <span class="sent-num">⑥</span> The fashion industry is concerned with novelty and must be constantly in flux. <span class="sent-num">⑦</span> The industry can be characterized by the fast rate at which something becomes outdated. <span class="sent-num">⑧</span> In contrast, sustainability is primarily understood as the capacity to continue for an extended period of time. <span class="sent-num">⑨</span> Whether the sustainability in question refers to the consumption of natural resources, relevance of a particular style, or durability of a particular garment, <u>the current state of the fashion industry is not sustainable</u>.
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="t5-2">
+<h2 class="section-title">Sentence Analysis</h2>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">①</span> Within the garment design field, prioritizing the environmental impact of a product is commonly known as eco-fashion.</div>
+<div class="literal">
+<div class="literal-en">Within the garment design field, / prioritizing the environmental impact of a product / is commonly known as eco-fashion.</div>
+<div class="literal-ko">의류 디자인 분야 내에서 / 한 제품의 환경적 영향을 우선시하는 것은 / 흔히 친환경 패션(eco-fashion)으로 알려져 있다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 동명사 주어</span><span class="gr-ex">▶ prioritizing the environmental impact ... is known as ...</span><span class="gr-point">★ 동명사구가 주어이면 단수 취급. 동사 is에 호응.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ be known as + 명칭</span><span class="gr-ex">▶ is commonly known as eco-fashion</span><span class="gr-point">★ '~로 알려져 있다(명칭)'. be known for(이유), be known to(대상)와 구분 빈출.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">②</span> Eco-fashion argues for a more environmentally sustainable production and consumption of garments.</div>
+<div class="literal">
+<div class="literal-en">Eco-fashion argues / for a more environmentally sustainable production and consumption of garments.</div>
+<div class="literal-ko">친환경 패션은 주장한다 / 더 환경적으로 지속 가능한 의류의 생산과 소비를.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ argue for / argue against</span><span class="gr-ex">▶ argues for a more ... sustainable production</span><span class="gr-point">★ argue for = ~을 옹호하다 / argue against = ~에 반대 주장하다.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 부사 + 형용사 + 명사</span><span class="gr-ex">▶ environmentally sustainable production</span><span class="gr-point">★ 부사 environmentally가 형용사 sustainable을 수식. 어순 빈출.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">③</span> Negative environmental impacts can occur at every point along the life of a product, from production to consumption to disposal.</div>
+<div class="literal">
+<div class="literal-en">Negative environmental impacts / can occur / at every point along the life of a product, / from production to consumption to disposal.</div>
+<div class="literal-ko">부정적인 환경적 영향은 / 발생할 수 있다 / 한 제품의 수명에서 모든 지점에서 / 생산에서 소비, 그리고 폐기에 이르기까지.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 조동사 can (가능성)</span><span class="gr-ex">▶ can occur at every point</span><span class="gr-point">★ '~할 수 있다, 발생할 가능성이 있다'. 일반적 가능성·잠재성을 나타냄.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ from A to B to C 구조</span><span class="gr-ex">▶ from production to consumption to disposal</span><span class="gr-point">★ 단계적 흐름을 나타내는 표현. 세 단계 이상의 연속을 강조.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">④</span> While these negative impacts are present in many aspects of the textile industry, they are particularly prevalent within the fashion industry.</div>
+<div class="literal">
+<div class="literal-en">While / these negative impacts are present / in many aspects of the textile industry, / they are particularly prevalent / within the fashion industry.</div>
+<div class="literal-ko">~이지만 / 이러한 부정적 영향이 존재하지만 / 섬유 산업의 많은 측면에서 / 그것들은 특히 만연하다 / 패션 산업 안에서.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 접속사 while (대조·양보)</span><span class="gr-ex">▶ While these ... are present ..., they are particularly prevalent ...</span><span class="gr-point">★ '~이지만, ~인 반면에'. although와 유사한 양보의 의미.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ be present in (~에 존재하다)</span><span class="gr-ex">▶ are present in many aspects</span><span class="gr-point">★ '존재하다, 나타나다'. 형용사 present + 전치사 in.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 부사 particularly (강조)</span><span class="gr-ex">▶ particularly prevalent</span><span class="gr-point">★ '특히'. 형용사 prevalent를 강조. especially와 동의.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑤</span> There is a seemingly inherent contradiction between fashion and environmental sustainability.</div>
+<div class="literal">
+<div class="literal-en">There is / a seemingly inherent contradiction / between fashion and environmental sustainability.</div>
+<div class="literal-ko">~이 있다 / 겉보기에 본질적인 모순이 / 패션과 환경적 지속가능성 사이에.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ There is/are 구문</span><span class="gr-ex">▶ There is a ... contradiction</span><span class="gr-point">★ 'There + be + 주어' 구문. 주어가 단수(contradiction)이므로 is.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 부사 + 형용사 + 명사</span><span class="gr-ex">▶ a seemingly inherent contradiction</span><span class="gr-point">★ 부사 seemingly가 형용사 inherent를 수식. '겉보기에 본질적인'.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ between A and B</span><span class="gr-ex">▶ between fashion and environmental sustainability</span><span class="gr-point">★ 두 대상 사이의 관계. A와 B는 같은 범주의 명사.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑥</span> The fashion industry is concerned with novelty and must be constantly in flux.</div>
+<div class="literal">
+<div class="literal-en">The fashion industry / is concerned with novelty / and must be constantly in flux.</div>
+<div class="literal-ko">패션 산업은 / 새로움에 관여하며 / 끊임없이 유동적이어야 한다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ be concerned with (~에 관여하다)</span><span class="gr-ex">▶ is concerned with novelty</span><span class="gr-point">★ '~에 관계되다, 관심을 두다'. be concerned about(걱정하다)와 의미 차이.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 조동사 must + be (의무)</span><span class="gr-ex">▶ must be constantly in flux</span><span class="gr-point">★ '반드시 ~해야 한다'. 강한 의무·필연성. in flux = 유동적인 상태.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑦</span> The industry can be characterized by the fast rate at which something becomes outdated.</div>
+<div class="literal">
+<div class="literal-en">The industry / can be characterized / by the fast rate / at which something becomes outdated.</div>
+<div class="literal-ko">그 산업은 / 특징지어질 수 있다 / 빠른 속도에 의해 / 무언가가 구식이 되는.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 조동사 + 수동태 (can be + p.p.)</span><span class="gr-ex">▶ can be characterized by ...</span><span class="gr-point">★ '~로 특징지어질 수 있다'. be characterized by + 명사 빈출 패턴.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 전치사 + 관계대명사 (at which)</span><span class="gr-ex">▶ the fast rate at which something becomes outdated</span><span class="gr-point">★ 'at the rate' 표현에서 at이 관계사 앞으로. at which = where(시점/속도)와 비슷한 기능.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ become + 형용사 (2형식)</span><span class="gr-ex">▶ becomes outdated</span><span class="gr-point">★ '~이 되다'. become 뒤에 형용사 보어. outdated = 구식의.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑧</span> In contrast, sustainability is primarily understood as the capacity to continue for an extended period of time.</div>
+<div class="literal">
+<div class="literal-en">In contrast, / sustainability / is primarily understood as / the capacity to continue for an extended period of time.</div>
+<div class="literal-ko">대조적으로 / 지속가능성은 / 주로 ~로 이해된다 / 오랜 기간 지속할 수 있는 능력으로.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 연결어 in contrast (대조)</span><span class="gr-ex">▶ In contrast, sustainability is ...</span><span class="gr-point">★ '대조적으로, 반면에'. 앞 문장의 fashion과 sustainability를 대조시킴.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ be understood as (수동태)</span><span class="gr-ex">▶ is primarily understood as the capacity</span><span class="gr-point">★ '~로 이해되다'. understand A as B의 수동형. as 뒤에 명사 보어.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ to부정사의 형용사적 용법</span><span class="gr-ex">▶ the capacity to continue ...</span><span class="gr-point">★ to continue가 명사 capacity를 수식. 'A할 능력'.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑨</span> Whether the sustainability in question refers to the consumption of natural resources, relevance of a particular style, or durability of a particular garment, the current state of the fashion industry is not sustainable.</div>
+<div class="literal">
+<div class="literal-en">Whether / the sustainability in question / refers to the consumption of natural resources, / relevance of a particular style, / or durability of a particular garment, / the current state of the fashion industry is not sustainable.</div>
+<div class="literal-ko">~이든 ~이든 / 문제의 지속가능성이 / 천연 자원의 소비를 가리키든 / 특정 스타일의 적절성을 가리키든 / 특정 의류의 내구성을 가리키든 / 패션 산업의 현재 상태는 지속 가능하지 않다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 양보의 부사절 whether ~ or</span><span class="gr-ex">▶ Whether ... refers to A, B, or C, the current state ... is not sustainable.</span><span class="gr-point">★ 'whether A or B' = '~이든 ~이든'. 본문은 세 가지 선택지를 콤마로 병렬.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ refer to (~을 가리키다)</span><span class="gr-ex">▶ refers to the consumption ..., relevance ..., or durability ...</span><span class="gr-point">★ '~을 언급하다, 가리키다'. 세 개의 명사구가 or로 병렬 연결.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ in question (문제의)</span><span class="gr-ex">▶ the sustainability in question</span><span class="gr-point">★ '문제가 되는, 논의 중인'. 명사 뒤에 위치하는 후치 수식 표현.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- ③ 핵심단어 -->
+<div class="tab-content" id="t5-3">
+<h2 class="section-title">Key Vocabulary &amp; Expressions</h2>
+<div class="word-list">
+<div class="word-row"><span class="word-en">garment</span><span class="word-ko">의류, 옷</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">prioritize</span><span class="word-ko">우선시하다</span><span class="word-pos">v.</span><span class="word-derived">priority (n.), prior (adj.)</span></div>
+<div class="word-row"><span class="word-en">environmental impact</span><span class="word-ko">환경적 영향</span><span class="word-pos">n.</span><span class="word-derived">environment (n.), impactful (adj.)</span></div>
+<div class="word-row"><span class="word-en">sustainable</span><span class="word-ko">지속 가능한</span><span class="word-pos">adj.</span><span class="word-derived">sustain (v.), sustainability (n.)</span></div>
+<div class="word-row"><span class="word-en">consumption</span><span class="word-ko">소비</span><span class="word-pos">n.</span><span class="word-derived">consume (v.), consumer (n.)</span></div>
+<div class="word-row"><span class="word-en">disposal</span><span class="word-ko">폐기, 처분</span><span class="word-pos">n.</span><span class="word-derived">dispose (v.), disposable (adj.)</span></div>
+<div class="word-row"><span class="word-en">textile</span><span class="word-ko">섬유, 직물</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">prevalent</span><span class="word-ko">만연한, 널리 퍼진</span><span class="word-pos">adj.</span><span class="word-derived">prevail (v.), prevalence (n.)</span></div>
+<div class="word-row"><span class="word-en">inherent</span><span class="word-ko">본질적인, 내재된</span><span class="word-pos">adj.</span><span class="word-derived">inherently (adv.)</span></div>
+<div class="word-row"><span class="word-en">contradiction</span><span class="word-ko">모순</span><span class="word-pos">n.</span><span class="word-derived">contradict (v.), contradictory (adj.)</span></div>
+<div class="word-row"><span class="word-en">novelty</span><span class="word-ko">새로움, 신기함</span><span class="word-pos">n.</span><span class="word-derived">novel (adj./n.)</span></div>
+<div class="word-row"><span class="word-en">in flux</span><span class="word-ko">유동적인, 끊임없이 변하는</span><span class="word-pos">phr.</span><span class="word-derived">flux (n.)</span></div>
+<div class="word-row"><span class="word-en">outdated</span><span class="word-ko">구식의, 시대에 뒤처진</span><span class="word-pos">adj.</span><span class="word-derived">date (v./n.)</span></div>
+<div class="word-row"><span class="word-en">capacity</span><span class="word-ko">능력, 수용력</span><span class="word-pos">n.</span><span class="word-derived">capable (adj.), capability (n.)</span></div>
+<div class="word-row"><span class="word-en">extended</span><span class="word-ko">연장된, 오랜</span><span class="word-pos">adj.</span><span class="word-derived">extend (v.), extension (n.)</span></div>
+<div class="word-row"><span class="word-en">durability</span><span class="word-ko">내구성</span><span class="word-pos">n.</span><span class="word-derived">durable (adj.), endure (v.)</span></div>
+<div class="word-row"><span class="word-en">in question</span><span class="word-ko">문제의, 논의 중인</span><span class="word-pos">phr.</span><span class="word-derived">question (n./v.)</span></div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="t5-4">
+<h2 class="section-title">Full Translation</h2>
+<div class="translation">
+의류 디자인 분야에서 한 제품의 환경적 영향을 최우선으로 고려하는 접근은 흔히 친환경 패션(eco-fashion)이라 불린다. 친환경 패션은 환경적으로 더 지속 가능한 의류의 생산과 소비를 옹호한다. 부정적인 환경적 영향은 한 제품의 수명 전반에 걸쳐, 즉 생산에서 소비, 폐기에 이르기까지 어느 지점에서나 발생할 수 있다. 이러한 부정적 영향은 섬유 산업의 다양한 측면에 두루 존재하지만, 특히 패션 산업 안에서 가장 두드러지게 나타난다. 패션과 환경적 지속가능성 사이에는 겉보기에 본질적인 모순이 존재한다. 패션 산업은 새로움에 그 본질이 있어 끊임없이 유동적인 상태에 있어야 하기 때문이다. 즉, 패션 산업의 특징은 무언가가 빠르게 구식이 되어 버린다는 그 속도에서 잘 드러난다. 이와 대조적으로 지속가능성은 본래 '오랜 기간 동안 지속할 수 있는 능력'으로 이해된다. 따라서 문제의 지속가능성이 천연 자원의 소비를 의미하든, 특정 스타일의 적절성을 의미하든, 특정 의류의 내구성을 의미하든, 어떤 측면에서 보더라도 오늘날 패션 산업의 현재 모습은 결코 지속 가능하다고 말할 수 없다.
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="t5-5">
+<h2 class="section-title">Theme · Main Idea · Structure</h2>
+<div class="theme-block">
+<span class="theme-label">주제 THEME</span>
+<div class="theme-content">패션 산업의 본질적 속성과 환경적 지속가능성 사이의 모순</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">요지 MAIN IDEA</span>
+<div class="theme-content">친환경 패션은 의류의 생산·소비 전 과정에서 환경 영향을 줄이려 하지만, '끊임없는 새로움'을 추구하는 패션의 속성과 '오랜 기간 지속'을 의미하는 지속가능성은 본질적으로 모순되며, 어떤 기준으로 보더라도 현재의 패션 산업은 지속 가능하지 않다.</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">구조 STRUCTURE</span>
+<div class="structure-flow">
+<div class="flow-step"><strong>정의</strong>친환경 패션의 개념 소개 (문장 ①②)</div>
+<div class="flow-step"><strong>문제</strong>제품 수명 전반의 환경 영향 — 패션 산업에 특히 두드러짐 (문장 ③④)</div>
+<div class="flow-step"><strong>대조</strong>패션은 새로움/유동성, 지속가능성은 장기 지속 — 모순 (문장 ⑤⑥⑦⑧)</div>
+<div class="flow-step"><strong>결론</strong>어떤 기준으로도 패션 산업은 지속 가능하지 않다 (문장 ⑨)</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="t5-6">
+<h2 class="section-title">Background Knowledge</h2>
+<div class="bg-block">
+<span class="bg-title">▶ 친환경 패션 (Eco-Fashion) &amp; 슬로우 패션 (Slow Fashion)</span>
+친환경 패션은 1990년대 후반 패스트 패션(fast fashion)의 환경 파괴에 대한 반작용으로 등장한 개념이다. 유기농 면, 재활용 폴리에스터, 식물성 염료 등을 활용한 생산과, 소비자의 의식 있는 구매(conscious consumption)를 강조한다. 이와 비슷한 개념인 <b>슬로우 패션</b>은 빠른 트렌드 회전을 거부하고 오래 입을 수 있는 옷을 추구한다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 패션 산업의 환경 부담</span>
+유엔환경계획(UNEP)에 따르면 패션 산업은 전 세계 탄소 배출의 약 8~10%, 산업 폐수의 약 20%를 차지한다. 면 1kg 생산에 약 10,000~20,000리터의 물이 필요하며, 합성섬유 세탁 시 발생하는 미세플라스틱은 해양 오염의 주요 원인 중 하나다. 본문이 '제품 수명 전반'을 강조하는 이유다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 패스트 패션(Fast Fashion)의 모순</span>
+ZARA, H&amp;M, Shein 같은 패스트 패션 브랜드는 매주 수백 가지 신제품을 시장에 내놓는다. 이는 본문이 말하는 'fast rate at which something becomes outdated(빠른 진부화 속도)'의 전형적 예다. 옷이 평균 7~10회 입혀진 뒤 버려진다는 통계가 있을 정도로, 새로움 추구가 곧 폐기물 양산으로 이어진다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 지속가능성의 세 측면</span>
+본문 마지막 문장은 지속가능성을 세 가지로 나누어 분석한다 — <b>① 천연 자원의 소비(자원 측면) ② 스타일의 적절성(문화/미학 측면) ③ 의류의 내구성(물질 측면)</b>. 이는 학술적으로 '환경(environmental)·사회(social)·경제(economic)' 세 축의 지속가능성 모델과 맞닿아 있다.
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="t5-7">
+<h2 class="section-title">Practice Quiz</h2>
+
+<!-- Q1 주제 -->
+<div class="quiz-q">
+<span class="quiz-num">1</span><span class="quiz-type">주제 추론</span>
+<div class="quiz-stem">윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q5-1',this,false)"><span class="opt-num">①</span>친환경 의류 생산을 위한 새로운 기술 개발</li>
+<li class="quiz-opt" onclick="check('q5-1',this,false)"><span class="opt-num">②</span>섬유 산업의 글로벌 공급망 구조</li>
+<li class="quiz-opt" onclick="check('q5-1',this,true)"><span class="opt-num">③</span>패션의 본질적 속성과 지속가능성의 모순</li>
+<li class="quiz-opt" onclick="check('q5-1',this,false)"><span class="opt-num">④</span>소비자의 윤리적 구매 결정 과정</li>
+<li class="quiz-opt" onclick="check('q5-1',this,false)"><span class="opt-num">⑤</span>의류 폐기물 재활용 방안의 다양화</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-1"></div>
+<button class="reset-btn" onclick="resetQuiz('q5-1')">↺ 초기화</button>
+</div>
+
+<!-- Q2 빈칸 -->
+<div class="quiz-q">
+<span class="quiz-num">2</span><span class="quiz-type">빈칸 추론</span>
+<div class="quiz-stem">다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</div>
+<div class="quiz-passage">Whether the sustainability in question refers to the consumption of natural resources, relevance of a particular style, or durability of a particular garment, <b>__________</b>.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q5-2',this,false)"><span class="opt-num">①</span>consumers always make ethical buying choices</li>
+<li class="quiz-opt" onclick="check('q5-2',this,false)"><span class="opt-num">②</span>recycling solves most environmental problems</li>
+<li class="quiz-opt" onclick="check('q5-2',this,true)"><span class="opt-num">③</span>the current state of the fashion industry is not sustainable</li>
+<li class="quiz-opt" onclick="check('q5-2',this,false)"><span class="opt-num">④</span>the textile industry has lower impact than fashion</li>
+<li class="quiz-opt" onclick="check('q5-2',this,false)"><span class="opt-num">⑤</span>environmental rules apply equally to all industries</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-2"></div>
+<button class="reset-btn" onclick="resetQuiz('q5-2')">↺ 초기화</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-q">
+<span class="quiz-num">3</span><span class="quiz-type">어법 오류</span>
+<div class="quiz-stem">다음 밑줄 친 부분 중 어법상 <b>틀린 것</b>은?</div>
+<div class="quiz-passage">Within the garment design field, <u>① prioritizing</u> the environmental impact of a product <u>② are</u> commonly known as eco-fashion. Eco-fashion <u>③ argues for</u> a more environmentally sustainable production. Negative environmental impacts <u>④ can occur</u> at every point along the life of a product. The fashion industry <u>⑤ is concerned</u> with novelty.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q5-3',this,false)"><span class="opt-num">①</span>prioritizing</li>
+<li class="quiz-opt" onclick="check('q5-3',this,true)"><span class="opt-num">②</span>are</li>
+<li class="quiz-opt" onclick="check('q5-3',this,false)"><span class="opt-num">③</span>argues for</li>
+<li class="quiz-opt" onclick="check('q5-3',this,false)"><span class="opt-num">④</span>can occur</li>
+<li class="quiz-opt" onclick="check('q5-3',this,false)"><span class="opt-num">⑤</span>is concerned</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-3"></div>
+<button class="reset-btn" onclick="resetQuiz('q5-3')">↺ 초기화</button>
+</div>
+
+<!-- Q4 내용 불일치 -->
+<div class="quiz-q">
+<span class="quiz-num">4</span><span class="quiz-type">내용 불일치</span>
+<div class="quiz-stem">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q5-4',this,false)"><span class="opt-num">①</span>친환경 패션은 의류의 환경적 영향을 우선시하는 접근이다.</li>
+<li class="quiz-opt" onclick="check('q5-4',this,false)"><span class="opt-num">②</span>환경적 영향은 생산부터 폐기까지 모든 단계에서 발생할 수 있다.</li>
+<li class="quiz-opt" onclick="check('q5-4',this,true)"><span class="opt-num">③</span>패션 산업의 환경 부담은 섬유 산업 평균보다 작다.</li>
+<li class="quiz-opt" onclick="check('q5-4',this,false)"><span class="opt-num">④</span>패션 산업은 새로움을 추구하며 끊임없이 변화한다.</li>
+<li class="quiz-opt" onclick="check('q5-4',this,false)"><span class="opt-num">⑤</span>지속가능성은 오랜 기간 지속할 수 있는 능력으로 이해된다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-4"></div>
+<button class="reset-btn" onclick="resetQuiz('q5-4')">↺ 초기화</button>
+</div>
+
+<!-- Q5 글의 순서 -->
+<div class="quiz-q">
+<span class="quiz-num">5</span><span class="quiz-type">글의 순서</span>
+<div class="quiz-stem">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage"><b>[주어진 글]</b> Within the garment design field, prioritizing the environmental impact of a product is commonly known as eco-fashion. Eco-fashion argues for a more environmentally sustainable production and consumption of garments.<br><br>
+<b>(A)</b> There is a seemingly inherent contradiction between fashion and environmental sustainability. The fashion industry is concerned with novelty and must be constantly in flux.<br><br>
+<b>(B)</b> Negative environmental impacts can occur at every point along the life of a product. While these impacts are present in many aspects of the textile industry, they are particularly prevalent within the fashion industry.<br><br>
+<b>(C)</b> In contrast, sustainability is primarily understood as the capacity to continue for an extended period of time. Whether the sustainability refers to natural resources, style relevance, or garment durability, the current state of the fashion industry is not sustainable.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q5-5',this,false)"><span class="opt-num">①</span>(A) - (B) - (C)</li>
+<li class="quiz-opt" onclick="check('q5-5',this,false)"><span class="opt-num">②</span>(A) - (C) - (B)</li>
+<li class="quiz-opt" onclick="check('q5-5',this,true)"><span class="opt-num">③</span>(B) - (A) - (C)</li>
+<li class="quiz-opt" onclick="check('q5-5',this,false)"><span class="opt-num">④</span>(B) - (C) - (A)</li>
+<li class="quiz-opt" onclick="check('q5-5',this,false)"><span class="opt-num">⑤</span>(C) - (A) - (B)</li>
+</ul>
+<div class="quiz-fb" id="fb-q5-5"></div>
+<button class="reset-btn" onclick="resetQuiz('q5-5')">↺ 초기화</button>
+</div>
+
+<!-- 서술형 -->
+<div class="essay-q">
+<span class="quiz-num">6</span><span class="quiz-type">서술형 1 - 빈칸 요약</span>
+<div class="quiz-stem" style="margin-top:10px">윗글의 핵심 내용을 다음과 같이 요약할 때, 빈칸 (A)와 (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 본문에 등장한 단어 그대로, 각각 한 단어로 쓸 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px">There is a seemingly inherent <b>(A) __________</b> between fashion, which depends on constant change and novelty, and sustainability, which requires the capacity to <b>(B) __________</b> for an extended period of time.</div>
+<textarea class="essay-input" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans5-1')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans5-1">
+<span class="essay-ans-label">모범답안</span><br>
+<b>(A)</b> contradiction &nbsp;|&nbsp; <b>(B)</b> continue
+</div>
+</div>
+
+<div class="essay-q">
+<span class="quiz-num">7</span><span class="quiz-type">서술형 2 - 영작</span>
+<div class="quiz-stem" style="margin-top:10px">밑줄 친 우리말과 같은 뜻이 되도록 영어로 옮기시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 완전한 영어 문장으로, 20단어 내외. 'characterized', 'rate', 'outdated'를 반드시 포함할 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#222">그 산업은 무언가가 구식이 되어 버리는 빠른 속도로 특징지어질 수 있다.</div>
+<textarea class="essay-input" placeholder="여기에 영작하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans5-2')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans5-2">
+<span class="essay-ans-label">모범답안</span><br>
+The industry can be characterized by the fast rate at which something becomes outdated.
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- ============ 2-6 Senses &amp; Nature ============ -->
+<section class="passage-page" id="page-6">
+<div class="page-header">
+<div class="page-num">PASSAGE 2-6</div>
+<h1 class="page-title">Senses &amp; Nature</h1>
+<div class="page-subtitle">인간의 감각과 자연 — 우리는 진화의 패자인가</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(6,1)">① 전문</button>
+<button class="tab-btn" onclick="showTab(6,2)">② 문장분석</button>
+<button class="tab-btn" onclick="showTab(6,3)">③ 핵심단어</button>
+<button class="tab-btn" onclick="showTab(6,4)">④ 전문해석</button>
+<button class="tab-btn" onclick="showTab(6,5)">⑤ 주제·요지</button>
+<button class="tab-btn" onclick="showTab(6,6)">⑥ 배경지식</button>
+<button class="tab-btn" onclick="showTab(6,7)">⑦ 변형문제</button>
+</div>
+
+<!-- ① 전문 -->
+<div class="tab-content active" id="t6-1">
+<h2 class="section-title">Full Passage</h2>
+<div class="full-passage">
+<span class="sent-num">①</span> More and more people are taking delight in nature and not only want to see the forest but also to experience it as intensely as they can &mdash; and I am one of them. <span class="sent-num">②</span> We often envy animals for the immediate, clear feedback their senses give them, but how aware are we of our own senses? <span class="sent-num">③</span> After living for centuries in a human-oriented world that robs us of the daily necessity of keeping a cautious eye on nature, what skills do we still possess? <span class="sent-num">④</span> If we are to believe the multitude of reports that compare the amazing skills of animals with our own, as a species we don&rsquo;t have much to offer other than brain power. <span class="sent-num">⑤</span> In matters of the senses, we fall short when measured against almost all of our fellow creatures. <span class="sent-num">⑥</span> Sometimes we even seem to relish our role as <u>evolutionary losers</u>. <span class="sent-num">⑦</span> And so, the bond between people and nature appears to be ruptured beyond repair, and all there is left for us to do is to peer enviously at the amazing abilities animals possess.
+</div>
+</div>
+
+<!-- ② 문장분석 -->
+<div class="tab-content" id="t6-2">
+<h2 class="section-title">Sentence Analysis</h2>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">①</span> More and more people are taking delight in nature and not only want to see the forest but also to experience it as intensely as they can &mdash; and I am one of them.</div>
+<div class="literal">
+<div class="literal-en">More and more people / are taking delight in nature / and not only want to see the forest / but also to experience it as intensely as they can / &mdash; and I am one of them.</div>
+<div class="literal-ko">점점 더 많은 사람들이 / 자연에서 즐거움을 얻고 있다 / 그리고 그저 숲을 보기를 원할 뿐만 아니라 / 가능한 한 강렬하게 그것을 경험하기를 원한다 / 그리고 나도 그들 중 한 사람이다.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ more and more (점점 더 많은)</span><span class="gr-ex">▶ More and more people are taking delight ...</span><span class="gr-point">★ 비교급 반복으로 점진적 증가 표현. 'more and more' + 명사/형용사.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 상관접속사 not only A but also B</span><span class="gr-ex">▶ not only want to see ... but also (want) to experience ...</span><span class="gr-point">★ A, B 자리에 같은 형식(to부정사) 병렬. 두 번째 want는 생략된 형태.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ as ~ as one can (가능한 한 ~하게)</span><span class="gr-ex">▶ as intensely as they can</span><span class="gr-point">★ '가능한 한 ~하게'. as ... as possible과 동의 표현.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ take delight in (~에서 즐거움을 얻다)</span><span class="gr-ex">▶ are taking delight in nature</span><span class="gr-point">★ '~을 즐기다, ~에서 기쁨을 느끼다'. enjoy의 격식 표현.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">②</span> We often envy animals for the immediate, clear feedback their senses give them, but how aware are we of our own senses?</div>
+<div class="literal">
+<div class="literal-en">We often envy animals / for the immediate, clear feedback / (that) their senses give them, / but how aware are we of our own senses?</div>
+<div class="literal-ko">우리는 흔히 동물들을 부러워한다 / 즉각적이고 명확한 피드백 때문에 / 그들의 감각이 그들에게 주는 / 하지만 우리는 우리 자신의 감각에 대해 얼마나 인식하고 있는가?</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ envy A for B (A를 B 때문에 부러워하다)</span><span class="gr-ex">▶ envy animals for the immediate, clear feedback</span><span class="gr-point">★ 'envy + 사람 + for + 명사': '~ 때문에 ~을 부러워하다'. 4형식 envy 구문도 가능.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 생략</span><span class="gr-ex">▶ feedback (that) their senses give them</span><span class="gr-point">★ 목적격 관계대명사 that/which 생략. feedback이 give의 목적어.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ how + 형용사 + 의문문 (강조 도치)</span><span class="gr-ex">▶ how aware are we of our own senses?</span><span class="gr-point">★ 'how + 형용사' 의문문은 도치. be aware of (~을 인식하다)의 of가 뒤에 위치.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">③</span> After living for centuries in a human-oriented world that robs us of the daily necessity of keeping a cautious eye on nature, what skills do we still possess?</div>
+<div class="literal">
+<div class="literal-en">After living for centuries / in a human-oriented world / that robs us of the daily necessity / of keeping a cautious eye on nature, / what skills do we still possess?</div>
+<div class="literal-ko">수 세기 동안 살아온 후 / 인간 중심의 세계에서 / 우리에게서 일상적 필요성을 빼앗아 가는 / 자연에 대해 조심스러운 눈길을 유지해야 하는 / 어떤 기술을 우리가 여전히 가지고 있는가?</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ 전치사 + 동명사</span><span class="gr-ex">▶ After living for centuries</span><span class="gr-point">★ After 뒤 동명사. 시간의 전치사. 동사원형(live) 불가.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ rob A of B (A에게서 B를 빼앗다)</span><span class="gr-ex">▶ robs us of the daily necessity</span><span class="gr-point">★ 'rob + 사람/장소 + of + 사물'. deprive A of B와 같은 구조. 전치사 of 필수.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that (주격)</span><span class="gr-ex">▶ a human-oriented world that robs ...</span><span class="gr-point">★ 선행사 a human-oriented world를 수식. 단수 선행사이므로 robs에 -s.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ keep a cautious eye on (관용 표현)</span><span class="gr-ex">▶ keeping a cautious eye on nature</span><span class="gr-point">★ '~을 조심스럽게 주시하다'. keep an eye on(주시하다)의 변형 표현.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">④</span> If we are to believe the multitude of reports that compare the amazing skills of animals with our own, as a species we don&rsquo;t have much to offer other than brain power.</div>
+<div class="literal">
+<div class="literal-en">If we are to believe / the multitude of reports / that compare the amazing skills of animals with our own, / as a species / we don&rsquo;t have much to offer / other than brain power.</div>
+<div class="literal-ko">우리가 ~을 믿어야 한다면 / 수많은 보고서들을 / 동물들의 놀라운 능력과 우리 자신의 것을 비교하는 / 하나의 종으로서 / 우리는 제공할 것이 많지 않다 / 두뇌의 힘 외에는.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ be to + 동사원형 (의무·운명·가능)</span><span class="gr-ex">▶ If we are to believe ...</span><span class="gr-point">★ 'be to V'는 의무/예정/운명 등 다양한 의미. 본문은 '~해야 한다면'(의무).</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 that (주격)</span><span class="gr-ex">▶ reports that compare the amazing skills ...</span><span class="gr-point">★ 선행사 reports를 수식. 복수 선행사이므로 compare에 -s 없음.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ compare A with B</span><span class="gr-ex">▶ compare the amazing skills of animals with our own</span><span class="gr-point">★ 'compare A with B' = A와 B를 비교하다. our own = our own skills.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ other than (~외에는)</span><span class="gr-ex">▶ other than brain power</span><span class="gr-point">★ '~을 제외하고, ~외에는'. except for, besides와 유사.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑤</span> In matters of the senses, we fall short when measured against almost all of our fellow creatures.</div>
+<div class="literal">
+<div class="literal-en">In matters of the senses, / we fall short / when measured against almost all of our fellow creatures.</div>
+<div class="literal-ko">감각에 관한 한 / 우리는 부족하다 / 거의 모든 동료 생물들과 비교될 때.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ in matters of (~에 관한 한)</span><span class="gr-ex">▶ In matters of the senses</span><span class="gr-point">★ '~의 문제에 있어서, ~에 관한 한'. when it comes to와 유사.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ fall short (부족하다)</span><span class="gr-ex">▶ we fall short</span><span class="gr-point">★ '미치지 못하다, 부족하다'. fall short of expectations(기대에 못 미치다) 빈출.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 분사구문에서 접속사 + p.p.</span><span class="gr-ex">▶ when measured against ...</span><span class="gr-point">★ 'when (we are) measured ...' 의 (we are) 생략. 시간 + 수동 분사구문.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ measure A against B (A를 B와 견주다)</span><span class="gr-ex">▶ measured against almost all ... creatures</span><span class="gr-point">★ '~와 비교하여 평가하다'. compare to/with와 유사한 의미.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑥</span> Sometimes we even seem to relish our role as evolutionary losers.</div>
+<div class="literal">
+<div class="literal-en">Sometimes / we even seem to relish / our role as evolutionary losers.</div>
+<div class="literal-ko">때때로 / 우리는 심지어 즐기는 것처럼 보인다 / 진화의 패자로서의 우리의 역할을.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ seem to + 동사원형</span><span class="gr-ex">▶ seem to relish our role</span><span class="gr-point">★ '~인 것처럼 보이다'. It seems that we relish ~로 환언 가능.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 부사 even (강조)</span><span class="gr-ex">▶ we even seem to relish</span><span class="gr-point">★ '심지어 ~조차'. 의외성 강조. seem 앞에 위치.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ as + 명사 (자격·역할)</span><span class="gr-ex">▶ our role as evolutionary losers</span><span class="gr-point">★ '~로서의'. 자격/지위/역할. our role as ~ = ~로서의 우리의 역할.</span></li>
+</ul>
+</div>
+
+<div class="sent-block">
+<div class="eng-box"><span class="sent-num">⑦</span> And so, the bond between people and nature appears to be ruptured beyond repair, and all there is left for us to do is to peer enviously at the amazing abilities animals possess.</div>
+<div class="literal">
+<div class="literal-en">And so, / the bond between people and nature / appears to be ruptured beyond repair, / and all there is left for us to do / is to peer enviously / at the amazing abilities / (that) animals possess.</div>
+<div class="literal-ko">그래서 / 사람과 자연 사이의 유대는 / 회복할 수 없을 정도로 끊어진 듯 보이며 / 우리에게 남은 모든 것은 / 부럽게 응시하는 것이다 / 그 놀라운 능력들을 / 동물들이 지닌.</div>
+</div>
+<ul class="grammar-list">
+<li class="grammar-item"><span class="gr-name">◆ appear to + 동사원형 (수동)</span><span class="gr-ex">▶ appears to be ruptured</span><span class="gr-point">★ '~인 것처럼 보이다'. seem to + 수동 부정사와 유사. ruptured = 끊어진.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ beyond repair (회복할 수 없는)</span><span class="gr-ex">▶ ruptured beyond repair</span><span class="gr-point">★ '수리를 넘어선' → '회복 불가능한'. beyond + 명사가 형용사적 의미.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ all (that) ~ is to V</span><span class="gr-ex">▶ all there is left for us to do is to peer ...</span><span class="gr-point">★ 'all + 관계사절 + is + to부정사' 구조. is 뒤 to부정사가 보어. 'all (that) we can do is V' 형태가 흔함.</span></li>
+<li class="grammar-item"><span class="gr-name">◆ 관계대명사 생략</span><span class="gr-ex">▶ the amazing abilities (that) animals possess</span><span class="gr-point">★ 목적격 관계대명사 that 생략. abilities가 possess의 목적어.</span></li>
+</ul>
+</div>
+</div>
+
+<!-- ③ 핵심단어 -->
+<div class="tab-content" id="t6-3">
+<h2 class="section-title">Key Vocabulary &amp; Expressions</h2>
+<div class="word-list">
+<div class="word-row"><span class="word-en">take delight in</span><span class="word-ko">~에서 즐거움을 얻다</span><span class="word-pos">phr.</span><span class="word-derived">delight (n./v.), delightful (adj.)</span></div>
+<div class="word-row"><span class="word-en">intensely</span><span class="word-ko">강렬하게</span><span class="word-pos">adv.</span><span class="word-derived">intense (adj.), intensity (n.)</span></div>
+<div class="word-row"><span class="word-en">envy</span><span class="word-ko">부러워하다</span><span class="word-pos">v./n.</span><span class="word-derived">envious (adj.)</span></div>
+<div class="word-row"><span class="word-en">immediate</span><span class="word-ko">즉각적인</span><span class="word-pos">adj.</span><span class="word-derived">immediately (adv.), immediacy (n.)</span></div>
+<div class="word-row"><span class="word-en">aware</span><span class="word-ko">인식하고 있는</span><span class="word-pos">adj.</span><span class="word-derived">awareness (n.)</span></div>
+<div class="word-row"><span class="word-en">human-oriented</span><span class="word-ko">인간 중심의</span><span class="word-pos">adj.</span><span class="word-derived">orient (v.), orientation (n.)</span></div>
+<div class="word-row"><span class="word-en">rob A of B</span><span class="word-ko">A에게서 B를 빼앗다</span><span class="word-pos">phr.v.</span><span class="word-derived">robbery (n.)</span></div>
+<div class="word-row"><span class="word-en">cautious</span><span class="word-ko">조심스러운, 신중한</span><span class="word-pos">adj.</span><span class="word-derived">caution (n.), cautiously (adv.)</span></div>
+<div class="word-row"><span class="word-en">possess</span><span class="word-ko">소유하다, 지니다</span><span class="word-pos">v.</span><span class="word-derived">possession (n.), possessive (adj.)</span></div>
+<div class="word-row"><span class="word-en">multitude</span><span class="word-ko">다수, 군중</span><span class="word-pos">n.</span><span class="word-derived">multitudinous (adj.)</span></div>
+<div class="word-row"><span class="word-en">species</span><span class="word-ko">(생물의) 종</span><span class="word-pos">n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">other than</span><span class="word-ko">~외에는</span><span class="word-pos">phr.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">fall short</span><span class="word-ko">미치지 못하다, 부족하다</span><span class="word-pos">phr.v.</span><span class="word-derived">shortage (n.)</span></div>
+<div class="word-row"><span class="word-en">fellow creatures</span><span class="word-ko">동료 생물들</span><span class="word-pos">n.</span><span class="word-derived">fellow (n./adj.)</span></div>
+<div class="word-row"><span class="word-en">relish</span><span class="word-ko">즐기다, 향유하다</span><span class="word-pos">v.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">evolutionary</span><span class="word-ko">진화의</span><span class="word-pos">adj.</span><span class="word-derived">evolution (n.), evolve (v.)</span></div>
+<div class="word-row"><span class="word-en">bond</span><span class="word-ko">유대, 결속</span><span class="word-pos">n.</span><span class="word-derived">bonding (n.)</span></div>
+<div class="word-row"><span class="word-en">rupture</span><span class="word-ko">끊다, 파열시키다</span><span class="word-pos">v./n.</span><span class="word-derived">—</span></div>
+<div class="word-row"><span class="word-en">peer at</span><span class="word-ko">~을 응시하다</span><span class="word-pos">phr.v.</span><span class="word-derived">peer (n./v.)</span></div>
+<div class="word-row"><span class="word-en">enviously</span><span class="word-ko">부럽게</span><span class="word-pos">adv.</span><span class="word-derived">envy (n./v.), envious (adj.)</span></div>
+</div>
+</div>
+
+<!-- ④ 전문해석 -->
+<div class="tab-content" id="t6-4">
+<h2 class="section-title">Full Translation</h2>
+<div class="translation">
+점점 더 많은 사람들이 자연 속에서 즐거움을 찾고 있으며, 단순히 숲을 바라보는 데 그치지 않고 가능한 한 강렬하게 그것을 직접 경험하길 원한다. 나 역시 그런 사람들 중 하나다. 우리는 동물들이 자기 감각으로부터 받는 즉각적이고 명확한 신호를 종종 부러워하지만, 정작 우리 자신의 감각에 대해서는 얼마나 자각하고 있을까? 인간 중심의 세계에서 수 세기 동안 살아오며 자연을 늘 조심스레 살펴야 했던 일상의 절박함을 이미 잃어버린 우리에게, 과연 어떤 감각적 능력이 아직 남아 있을까? 동물들의 놀라운 능력과 인간의 능력을 비교한 무수한 보고서들을 그대로 받아들인다면, 하나의 종으로서 인간이 내세울 수 있는 것은 두뇌의 힘 외에는 그다지 많지 않다. 감각에 관한 한, 우리를 다른 거의 모든 생명체와 견주어 보면 인간은 한참 뒤처진다. 때로는 우리 스스로가 '진화의 패자'라는 역할을 즐기는 듯이 보이기까지 한다. 이 때문에 사람과 자연 사이의 유대는 도저히 회복할 수 없는 정도로 끊어져 버린 듯 보이고, 결국 우리에게 남은 일은 동물들이 지닌 그 놀라운 능력을 부럽게 바라보는 것뿐인 것처럼 느껴진다.
+</div>
+</div>
+
+<!-- ⑤ 주제·요지 -->
+<div class="tab-content" id="t6-5">
+<h2 class="section-title">Theme · Main Idea · Structure</h2>
+<div class="theme-block">
+<span class="theme-label">주제 THEME</span>
+<div class="theme-content">자연으로부터 단절된 인간의 감각 능력에 대한 자기 인식</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">요지 MAIN IDEA</span>
+<div class="theme-content">인간 중심의 세계에서 살아오며 자연을 살피던 일상의 필요를 잃은 인간은 동물의 감각에 비해 부족한 자신을 '진화의 패자'로 여기고, 자연과의 유대를 회복할 수 없을 만큼 끊어진 것처럼 바라보고 있다.</div>
+</div>
+<div class="theme-block">
+<span class="theme-label">구조 STRUCTURE</span>
+<div class="structure-flow">
+<div class="flow-step"><strong>도입</strong>자연을 강렬하게 경험하려는 사람들의 증가, 글쓴이도 그중 한 명 (문장 ①)</div>
+<div class="flow-step"><strong>문제 제기</strong>동물의 감각을 부러워하지만 자기 감각에 대한 자각은 부족 (문장 ②)</div>
+<div class="flow-step"><strong>원인 분석</strong>인간 중심 세계가 자연 감각의 일상적 필요성을 빼앗음 (문장 ③)</div>
+<div class="flow-step"><strong>현상 진단</strong>비교 보고서에 따르면 인간은 두뇌 외에는 내세울 게 없음 (문장 ④⑤)</div>
+<div class="flow-step"><strong>심화</strong>때로는 진화의 패자라는 역할을 즐기는 듯한 태도까지 (문장 ⑥)</div>
+<div class="flow-step"><strong>결론</strong>인간과 자연의 유대는 단절되었고, 우리는 그저 부러워하기만 함 (문장 ⑦)</div>
+</div>
+</div>
+</div>
+
+<!-- ⑥ 배경지식 -->
+<div class="tab-content" id="t6-6">
+<h2 class="section-title">Background Knowledge</h2>
+<div class="bg-block">
+<span class="bg-title">▶ 페터 볼레벤 (Peter Wohlleben)과 자연 인식</span>
+독일의 산림 관리자이자 작가인 페터 볼레벤은 'The Hidden Life of Trees(나무의 비밀)'와 'The Inner Life of Animals' 등을 통해 자연을 단지 관찰의 대상이 아닌 '느낌의 대상'으로 다가가야 한다고 주장한다. 본문의 어조와 1인칭 시점("I am one of them")은 그의 저서 'The Weather Detective'와 매우 닮아 있다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 동물의 감각 능력</span>
+개의 후각은 인간의 약 10,000~100,000배, 매의 시력은 인간의 약 8배에 달한다. 박쥐와 돌고래는 초음파로 거리·물체를 감지하고, 일부 새와 거북이는 지자기를 감지해 수천 km를 정확히 이동한다. 본문이 'fellow creatures'와 비교될 때 인간이 'fall short'한다고 말하는 근거다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 자연 결핍 장애 (Nature-Deficit Disorder)</span>
+저널리스트 리처드 루브(Richard Louv)가 'Last Child in the Woods(2005)'에서 제안한 개념. 도시화·디지털화로 자연과의 접촉이 줄어든 현대인이 겪는 심리적·신체적 문제를 가리키는 비공식 용어다. 본문이 말하는 'bond between people and nature ruptured beyond repair'와 통한다.
+</div>
+<div class="bg-block">
+<span class="bg-title">▶ 진화론 관점에서의 인간</span>
+다윈주의에서 인간이 다른 종보다 우월한 것이 아니라, 각 종은 자기 환경에 맞게 적응했을 뿐이다. 인간은 두뇌·도구·언어 능력에서 두드러지지만, 후각·시각·청각 등 개별 감각 능력에서는 많은 동물에 미치지 못한다. 본문의 'evolutionary losers'는 자조적·반어적 표현이며, 인간이 감각 영역에서 동물에 비해 떨어진다는 사실을 받아들이는 태도를 비판하는 뉘앙스를 담고 있다.
+</div>
+</div>
+
+<!-- ⑦ 변형문제 -->
+<div class="tab-content" id="t6-7">
+<h2 class="section-title">Practice Quiz</h2>
+
+<!-- Q1 주제 -->
+<div class="quiz-q">
+<span class="quiz-num">1</span><span class="quiz-type">주제 추론</span>
+<div class="quiz-stem">윗글의 주제로 가장 적절한 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q6-1',this,false)"><span class="opt-num">①</span>동물의 감각 능력을 활용한 첨단 기술의 발전</li>
+<li class="quiz-opt" onclick="check('q6-1',this,false)"><span class="opt-num">②</span>도시화가 야생 동물에 미치는 부정적 영향</li>
+<li class="quiz-opt" onclick="check('q6-1',this,true)"><span class="opt-num">③</span>자연으로부터 단절된 인간의 감각 능력에 대한 인식</li>
+<li class="quiz-opt" onclick="check('q6-1',this,false)"><span class="opt-num">④</span>두뇌 능력 발달이 인류 문명에 끼친 기여</li>
+<li class="quiz-opt" onclick="check('q6-1',this,false)"><span class="opt-num">⑤</span>인간과 동물의 의사소통 방식 비교</li>
+</ul>
+<div class="quiz-fb" id="fb-q6-1"></div>
+<button class="reset-btn" onclick="resetQuiz('q6-1')">↺ 초기화</button>
+</div>
+
+<!-- Q2 빈칸 -->
+<div class="quiz-q">
+<span class="quiz-num">2</span><span class="quiz-type">빈칸 추론</span>
+<div class="quiz-stem">다음 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</div>
+<div class="quiz-passage">Sometimes we even seem to relish our role as <b>__________</b>.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q6-2',this,false)"><span class="opt-num">①</span>guardians of the natural environment</li>
+<li class="quiz-opt" onclick="check('q6-2',this,false)"><span class="opt-num">②</span>masters of every sensory ability</li>
+<li class="quiz-opt" onclick="check('q6-2',this,true)"><span class="opt-num">③</span>evolutionary losers</li>
+<li class="quiz-opt" onclick="check('q6-2',this,false)"><span class="opt-num">④</span>partners of fellow creatures</li>
+<li class="quiz-opt" onclick="check('q6-2',this,false)"><span class="opt-num">⑤</span>observers of forest life</li>
+</ul>
+<div class="quiz-fb" id="fb-q6-2"></div>
+<button class="reset-btn" onclick="resetQuiz('q6-2')">↺ 초기화</button>
+</div>
+
+<!-- Q3 어법 -->
+<div class="quiz-q">
+<span class="quiz-num">3</span><span class="quiz-type">어법 오류</span>
+<div class="quiz-stem">다음 밑줄 친 부분 중 어법상 <b>틀린 것</b>은?</div>
+<div class="quiz-passage">We often envy animals for the immediate, clear feedback their senses give them, but how aware <u>① are we</u> of our own senses? After <u>② living</u> for centuries in a human-oriented world <u>③ that</u> robs us of the daily necessity of <u>④ keep</u> a cautious eye on nature, what skills do we still <u>⑤ possess</u>?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q6-3',this,false)"><span class="opt-num">①</span>are we</li>
+<li class="quiz-opt" onclick="check('q6-3',this,false)"><span class="opt-num">②</span>living</li>
+<li class="quiz-opt" onclick="check('q6-3',this,false)"><span class="opt-num">③</span>that</li>
+<li class="quiz-opt" onclick="check('q6-3',this,true)"><span class="opt-num">④</span>keep</li>
+<li class="quiz-opt" onclick="check('q6-3',this,false)"><span class="opt-num">⑤</span>possess</li>
+</ul>
+<div class="quiz-fb" id="fb-q6-3"></div>
+<button class="reset-btn" onclick="resetQuiz('q6-3')">↺ 초기화</button>
+</div>
+
+<!-- Q4 내용 불일치 -->
+<div class="quiz-q">
+<span class="quiz-num">4</span><span class="quiz-type">내용 불일치</span>
+<div class="quiz-stem">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q6-4',this,false)"><span class="opt-num">①</span>점점 더 많은 사람들이 자연을 강렬하게 경험하려 한다.</li>
+<li class="quiz-opt" onclick="check('q6-4',this,false)"><span class="opt-num">②</span>인간 중심의 세계는 자연을 주시할 일상적 필요성을 잃게 만들었다.</li>
+<li class="quiz-opt" onclick="check('q6-4',this,true)"><span class="opt-num">③</span>인간은 감각 영역에서 거의 모든 생명체보다 우월하다.</li>
+<li class="quiz-opt" onclick="check('q6-4',this,false)"><span class="opt-num">④</span>때로 인간은 진화의 패자라는 역할을 즐기는 듯 보인다.</li>
+<li class="quiz-opt" onclick="check('q6-4',this,false)"><span class="opt-num">⑤</span>인간은 동물들의 놀라운 능력을 부럽게 바라볼 뿐이다.</li>
+</ul>
+<div class="quiz-fb" id="fb-q6-4"></div>
+<button class="reset-btn" onclick="resetQuiz('q6-4')">↺ 초기화</button>
+</div>
+
+<!-- Q5 글의 순서 -->
+<div class="quiz-q">
+<span class="quiz-num">5</span><span class="quiz-type">글의 순서</span>
+<div class="quiz-stem">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?</div>
+<div class="quiz-passage"><b>[주어진 글]</b> More and more people are taking delight in nature and not only want to see the forest but also to experience it as intensely as they can &mdash; and I am one of them.<br><br>
+<b>(A)</b> If we are to believe the multitude of reports that compare the amazing skills of animals with our own, as a species we don&rsquo;t have much to offer other than brain power. In matters of the senses, we fall short when measured against almost all of our fellow creatures.<br><br>
+<b>(B)</b> We often envy animals for the immediate, clear feedback their senses give them, but how aware are we of our own senses? After living for centuries in a human-oriented world, what skills do we still possess?<br><br>
+<b>(C)</b> Sometimes we even seem to relish our role as evolutionary losers. And so, the bond between people and nature appears to be ruptured beyond repair, and all there is left for us to do is to peer enviously at the amazing abilities animals possess.</div>
+<ul class="quiz-options">
+<li class="quiz-opt" onclick="check('q6-5',this,false)"><span class="opt-num">①</span>(A) - (B) - (C)</li>
+<li class="quiz-opt" onclick="check('q6-5',this,false)"><span class="opt-num">②</span>(A) - (C) - (B)</li>
+<li class="quiz-opt" onclick="check('q6-5',this,true)"><span class="opt-num">③</span>(B) - (A) - (C)</li>
+<li class="quiz-opt" onclick="check('q6-5',this,false)"><span class="opt-num">④</span>(B) - (C) - (A)</li>
+<li class="quiz-opt" onclick="check('q6-5',this,false)"><span class="opt-num">⑤</span>(C) - (A) - (B)</li>
+</ul>
+<div class="quiz-fb" id="fb-q6-5"></div>
+<button class="reset-btn" onclick="resetQuiz('q6-5')">↺ 초기화</button>
+</div>
+
+<!-- 서술형 -->
+<div class="essay-q">
+<span class="quiz-num">6</span><span class="quiz-type">서술형 1 - 빈칸 요약</span>
+<div class="quiz-stem" style="margin-top:10px">윗글의 핵심 내용을 다음과 같이 요약할 때, 빈칸 (A)와 (B)에 들어갈 단어를 본문에서 찾아 쓰시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 본문에 등장한 단어 그대로, 각각 한 단어로 쓸 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px">Living in a human-oriented world has made humans <b>(A) __________</b> short in the senses compared with other creatures, so the <b>(B) __________</b> between people and nature seems ruptured beyond repair.</div>
+<textarea class="essay-input" placeholder="(A): &#10;(B): "></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans6-1')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans6-1">
+<span class="essay-ans-label">모범답안</span><br>
+<b>(A)</b> fall &nbsp;|&nbsp; <b>(B)</b> bond
+</div>
+</div>
+
+<div class="essay-q">
+<span class="quiz-num">7</span><span class="quiz-type">서술형 2 - 영작</span>
+<div class="quiz-stem" style="margin-top:10px">밑줄 친 우리말과 같은 뜻이 되도록 영어로 옮기시오.</div>
+<div class="essay-cond"><strong>조건:</strong> 완전한 영어 문장으로, 20단어 내외. 'envy', 'immediate', 'feedback'을 반드시 포함할 것.</div>
+<div class="quiz-passage" style="margin-bottom:10px;font-family:'Noto Sans KR',sans-serif;font-size:14px;color:#222">우리는 동물들이 자기 감각으로부터 받는 즉각적이고 명확한 피드백 때문에 그들을 자주 부러워한다.</div>
+<textarea class="essay-input" placeholder="여기에 영작하세요..."></textarea>
+<button class="essay-toggle" onclick="toggleAns('ans6-2')">모범답안 보기 ▼</button>
+<div class="essay-ans" id="ans6-2">
+<span class="essay-ans-label">모범답안</span><br>
+We often envy animals for the immediate, clear feedback their senses give them.
+</div>
+</div>
+
+</div>
+</section>
+
+
+<!-- 푸터 -->
+<div class="footer">
+<strong>에듀케레 영수학원 · EDUCERE</strong><br>
+경남 양산시 물금읍 · 055-363-8010<br>
+수특영독 Lite EBS-Lite-2 · Reading Analysis<br>
+&copy; Educere Academy. All rights reserved.
+</div>
+
+</main>
+
+<script>
+var quizAnswered = {};
+
+function showPassage(n) {
+  var pages = document.querySelectorAll('.passage-page');
+  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+  var target = document.getElementById('page-' + n);
+  if (target) target.classList.add('active');
+  var items = document.querySelectorAll('.passage-item');
+  for (var j = 0; j < items.length; j++) { items[j].classList.remove('active'); }
+  if (items[n]) items[n].classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showTab(p, t) {
+  var contents = document.querySelectorAll('#page-' + p + ' .tab-content');
+  for (var i = 0; i < contents.length; i++) { contents[i].classList.remove('active'); }
+  var target = document.getElementById('t' + p + '-' + t);
+  if (target) target.classList.add('active');
+  var btns = document.querySelectorAll('#page-' + p + ' .tab-btn');
+  for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('active'); }
+  if (btns[t-1]) btns[t-1].classList.add('active');
+}
+
+function check(qId, btn, isCorrect) {
+  if (quizAnswered[qId]) return;
+  quizAnswered[qId] = true;
+  var fb = document.getElementById('fb-' + qId);
+  var opts = btn.parentNode.querySelectorAll('.quiz-opt');
+  for (var i = 0; i < opts.length; i++) { opts[i].classList.add('disabled'); }
+  if (isCorrect) {
+    btn.classList.add('correct');
+    fb.className = 'quiz-fb show ok';
+    fb.innerHTML = '✓ 정답입니다! ' + getExplanation(qId);
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'quiz-fb show no';
+    fb.innerHTML = '✗ 오답입니다. ' + getExplanation(qId);
+  }
+}
+
+function getExplanation(qId) {
+  var exp = {
+    'q1-1': '글 전체가 관광이 선진국에 편중된 현상을 다루므로 ③번이 정답.',
+    'q1-2': '문맥상 관광 송출/수용은 경제 성장과 직결되므로 ②번 economic growth.',
+    'q1-3': '주어 an economic activity가 단수이므로 benefits로 -s가 붙어야 함. ③번 benefit이 정답.',
+    'q1-4': '본문은 아프리카가 자원이 풍부하지만 관광 비중이 낮다고 했으므로 ④번이 불일치.',
+    'q1-5': '도입(주어진 글)→근거 통계(B)→아시아의 등장과 일반화(A)→대조 사례(C) 순. 정답은 ③번 (B)-(A)-(C).',
+    'q2-1': '유산 보존과 에너지 효율의 양립 가능성이 핵심 주제이므로 ③번이 정답.',
+    'q2-2': '문화의 변화 속성과 어울리는 빈칸은 전통-현대성 긴장에 영향받는다는 ②번.',
+    'q2-3': '주어 Historic buildings는 복수이므로 are가 와야 함. ④번 is → are.',
+    'q2-4': '본문은 보존과 효율이 충돌할 필요가 없다고 했으므로 ④번이 불일치.',
+    'q2-5': '주어진 글(원칙)→문제(B 에너지 소비체)→해결 방향(A)→구체 근거·결론(C) 순. 정답은 ③번.',
+    'q3-1': '인출 연습이 단순 복습보다 기억에 효과적이라는 점이 글의 핵심이므로 ③번이 정답.',
+    'q3-2': '단순 시연(rehearsing)과 대조되는 것은 ②번 trying to recall.',
+    'q3-3': 'that includes ~ 의 주어 testing이 단수 → strengthens (-s 필요). ④번 strengthen이 정답.',
+    'q3-4': '본문은 세 집단의 학습 시간이 동일했다고 명시하므로 ③번이 불일치.',
+    'q3-5': '주어진 글(주장)→실험 설계(B)→공통 시간·시험(A)→결과·해석(C) 순. 정답은 ③번 (B)-(A)-(C).',
+    'q4-1': '효용 극대화 대신 최소 수용 수준을 설정하는 만족화가 글의 주제이므로 ③번이 정답.',
+    'q4-2': '본문 그대로 ②번이 정답. 만족화의 핵심 정의.',
+    'q4-3': 'rather than 뒤는 동사원형 expend가 와야 함. ④번 expending이 정답.',
+    'q4-4': '본문은 사람들이 효용 극대화 대신 만족화한다고 했으므로 ②번이 불일치.',
+    'q4-5': '주어진 글(개념)→적용 영역과 예시(B)→구체 전략(A)→보완 방안(C) 순. 정답은 ③번 (B)-(A)-(C).',
+    'q5-1': '패션의 새로움 추구와 지속가능성 사이의 모순이 글의 주제이므로 ③번이 정답.',
+    'q5-2': '본문 결론 그대로 ③번. 어떤 기준으로도 패션 산업은 지속 불가능.',
+    'q5-3': '동명사 주어 prioritizing은 단수 취급 → is. ②번 are가 정답.',
+    'q5-4': '본문은 패션 산업에서 환경 영향이 더 두드러진다고 했으므로 ③번이 불일치.',
+    'q5-5': '주어진 글(정의)→환경 영향과 패션 산업 부각(B)→모순 도입(A)→대조와 결론(C) 순. 정답은 ③번.',
+    'q6-1': '인간이 자연과의 유대를 잃고 감각이 부족하다는 자기 인식이 글의 주제이므로 ③번이 정답.',
+    'q6-2': '인간이 동물에 비해 부족하다는 맥락에서 ③번 evolutionary losers가 적절.',
+    'q6-3': '전치사 of 뒤에는 동명사가 와야 함. ④번 keep → keeping이 정답.',
+    'q6-4': '본문은 인간이 거의 모든 생명체보다 감각에서 부족하다고 했으므로 ③번이 불일치.',
+    'q6-5': '주어진 글(현상)→문제 제기(B)→비교 결과(A)→체념적 결론(C) 순. 정답은 ③번 (B)-(A)-(C).'
+  };
+  return exp[qId] || '';
+}
+
+function resetQuiz(qId) {
+  delete quizAnswered[qId];
+  var fb = document.getElementById('fb-' + qId);
+  if (fb) {
+    fb.className = 'quiz-fb';
+    fb.innerHTML = '';
+    var quizBox = fb.parentNode;
+    var opts = quizBox.querySelectorAll('.quiz-opt');
+    for (var j = 0; j < opts.length; j++) {
+      opts[j].classList.remove('correct');
+      opts[j].classList.remove('wrong');
+      opts[j].classList.remove('disabled');
+    }
+  }
+}
+
+function toggleAns(id) {
+  var el = document.getElementById(id);
+  if (el) { el.classList.toggle('show'); }
+}
+</script>
+
+</body>
+</html>
+
